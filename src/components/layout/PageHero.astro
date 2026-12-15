@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import { images } from "@/data/images";
+import type { ImageKey } from "@/lib/types";
+
+/** Inner-page hero: breadcrumb → eyebrow → large heading → lead (Jan De Nul-style hierarchy). */
+interface Props {
+  eyebrow: string;
+  breadcrumb: string;
+  intro?: string;
+  image?: ImageKey;
+}
+const { eyebrow, breadcrumb, intro, image } = Astro.props;
+const img = image ? images[image] : null;
+---
+
+<section class="relative isolate overflow-hidden bg-navy text-white">
+  {img && (
+    <Image
+      quality={72}
+      src={img.src}
+      alt=""
+      widths={[768, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 h-full w-full object-cover opacity-50"
+    />
+  )}
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/85 to-navy/35"></div>
+  <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.12]"></div>
+  <div class="container-site pt-36 pb-16 sm:pb-20 lg:pt-52 lg:pb-24">
+    <nav aria-label="Breadcrumb" class="mb-8 text-[0.8125rem] text-white/60">
+      <ol class="flex items-center gap-2">
+        <li>
+          <a href="/" class="hover:text-white">
+            Home
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-white/90">
+          {breadcrumb}
+        </li>
+      </ol>
+    </nav>
+    <Eyebrow tone="light">{eyebrow}</Eyebrow>
+    <h1 class="text-h1 mt-6 max-w-4xl text-white">
+      <slot />
+    </h1>
+    {intro && <p class="text-lead mt-6 max-w-2xl text-white/80">{intro}</p>}
+  </div>
+</section>

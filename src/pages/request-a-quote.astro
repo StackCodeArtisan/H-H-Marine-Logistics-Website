@@ -1,0 +1,58 @@
+---
+import PageHero from "@/components/layout/PageHero.astro";
+import Icon from "@/components/ui/Icon.astro";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon.astro";
+import EnquiryForm from "@/components/vue/EnquiryForm.vue";
+import { services } from "@/data/services";
+import { contact, whatsappLink } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const steps = [
+  { title: "We review your request", text: "A member of our team reads every enquiry personally." },
+  { title: "We get in touch", text: "We contact you to clarify scope, timelines and any background we need." },
+  { title: "We send a proposal", text: "You receive a clear proposal setting out the approach and cost." },
+];
+---
+<BaseLayout title="Request a Quote" description="Request a quote for maritime, port operations, logistics or supply chain consultancy from H.H. Marine & Logistics Ltd in Lagos, Nigeria.">
+  <PageHero breadcrumb="Request a Quote" eyebrow="Request a quote" intro="Share the details of your project or requirement and our team will respond." image="portSunset">
+    Tell us about your <em class="text-cyan-soft">requirement</em>.
+  </PageHero>
+
+  <section class="section-y bg-mist">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="rounded-[1.5rem] bg-white p-6 ring-1 ring-navy/6 sm:p-10 lg:col-span-8" data-reveal>
+        <h2 class="text-h3 text-navy">Quote request</h2>
+        <p class="mt-2 mb-8 text-ink/70">The more detail you share, the more useful our first response will be.</p>
+        <EnquiryForm client:visible kind="quote" services={services.map(({ slug, title }) => ({ slug, title }))} phone={{ display: contact.phoneDisplay, href: contact.phoneHref }} email={contact.email} whatsapp={whatsappLink()} />
+      </div>
+
+      <aside class="space-y-6 lg:col-span-4" aria-label="About your request">
+        <div class="rounded-[1.5rem] bg-white p-7 ring-1 ring-navy/6 sm:p-8" data-reveal style="--reveal-delay:100ms">
+          <h2 class="text-eyebrow text-cyan-ink">What happens next</h2>
+          <ol class="mt-6 space-y-6">
+            {steps.map((s, i) => (
+              <li class="grid grid-cols-[2.5rem_1fr] gap-4">
+                <span class="flex size-10 items-center justify-center rounded-full border border-cyan/50 font-serif text-lg text-navy">{i + 1}</span>
+                <div><h3 class="font-semibold text-navy">{s.title}</h3><p class="mt-1 text-sm leading-relaxed text-ink/70">{s.text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="relative isolate overflow-hidden rounded-[1.5rem] bg-navy p-7 text-white sm:p-8" data-reveal style="--reveal-delay:160ms">
+          <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.12]"></div>
+          <h2 class="text-eyebrow text-cyan-soft">Prefer to talk?</h2>
+          <ul class="mt-6 space-y-4">
+            <li><a href={contact.phoneHref} class="flex items-center gap-3 font-medium hover:text-cyan-soft"><Icon name="phone" class="size-5 text-cyan" />{contact.phoneDisplay}</a></li>
+            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 font-medium hover:text-cyan-soft"><WhatsAppIcon class="size-5 text-[#25D366]" />Chat on WhatsApp</a></li>
+            <li><a href={`mailto:${contact.email}`} class="flex items-center gap-3 font-medium break-all hover:text-cyan-soft"><Icon name="mail" class="size-5 shrink-0 text-cyan" />{contact.email}</a></li>
+          </ul>
+        </div>
+
+        <p class="px-2 text-sm leading-relaxed text-slate" data-reveal>
+          We use your details only to respond to your enquiry. See our <a href="/privacy" class="text-navy underline decoration-cyan underline-offset-2">privacy notice</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

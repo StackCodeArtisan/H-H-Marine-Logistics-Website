@@ -1,0 +1,35 @@
+---
+/** Phone-only bar: Call · WhatsApp · Quote always one thumb-tap away. Replaces the floating bubble on small screens. */
+import Icon from "@/components/ui/Icon.astro";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon.astro";
+import { quoteLink } from "@/data/navigation";
+import { contact, whatsappLink } from "@/data/site";
+const item =
+  "flex flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold tracking-wide transition-colors";
+---
+
+<nav
+  aria-label="Quick contact"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-deep/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+>
+  <div class="flex h-16 text-white/85">
+    <a href={contact.phoneHref} class:list={[item, "active:bg-white/10"]}>
+      <Icon name="phone" class="size-5 text-cyan" />
+      Call
+    </a>
+    <a
+      href={whatsappLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[item, "border-x border-white/10 active:bg-white/10"]}
+      aria-label="WhatsApp (opens in a new tab)"
+    >
+      <WhatsAppIcon class="size-5 text-[#25D366]" />
+      WhatsApp
+    </a>
+    <a href={quoteLink.href} class:list={[item, "bg-cyan text-navy active:bg-cyan-soft"]}>
+      <Icon name="file-text" class="size-5" />
+      Get a Quote
+    </a>
+  </div>
+</nav>

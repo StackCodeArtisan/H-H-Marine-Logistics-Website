@@ -1,0 +1,48 @@
+---
+import Button from "@/components/ui/Button.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { whyUs } from "@/data/home";
+import { pad2 } from "@/lib/utils";
+
+/** Sticky heading + stacked value list (Jan De Nul "culture" pattern). No statistics by design. */
+---
+
+<section aria-labelledby="why-heading" class="section-y">
+  <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-32" data-reveal>
+        <Eyebrow>{whyUs.eyebrow}</Eyebrow>
+        <h2 id="why-heading" class="text-h2 mt-6 text-navy">
+          {whyUs.heading}
+        </h2>
+        <p class="mt-6 max-w-md text-ink/75">
+          {whyUs.intro}
+        </p>
+        <Button href="/about" variant="outline" class="mt-8" arrow>
+          About HH Marine
+        </Button>
+      </div>
+    </div>
+    <ol class="border-t border-line lg:col-span-7">
+      {whyUs.pillars.map((p, i) => (
+        <li
+          class="group grid gap-5 border-b border-line py-8 sm:grid-cols-[4.5rem_1fr] sm:py-10"
+          data-reveal
+          style={`--reveal-delay:${i * 80}ms`}
+        >
+          <div class="flex items-center gap-4 sm:flex-col sm:items-start">
+            <span class="flex size-14 items-center justify-center rounded-2xl bg-mist text-navy transition-colors duration-500 group-hover:bg-navy group-hover:text-cyan-soft">
+              <Icon name={p.icon} class="size-6" />
+            </span>
+            <span class="font-mono text-xs text-cyan-ink tabular-nums sm:pl-1">{pad2(i + 1)}</span>
+          </div>
+          <div>
+            <h3 class="text-h3 text-navy">{p.title}</h3>
+            <p class="mt-3 max-w-xl leading-relaxed text-ink/75">{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import PageHero from "@/components/layout/PageHero.astro";
+import Text from "@/components/ui/Text.astro";
+import { privacy } from "@/data/privacy";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { isPlaceholder } from "@/lib/utils";
+---
+
+<BaseLayout
+  title="Privacy Notice"
+  description="How H.H. Marine & Logistics Ltd handles personal information submitted through this website."
+>
+  <PageHero
+    breadcrumb="Privacy Notice"
+    eyebrow="Privacy"
+    intro="How we handle the information you share with us through this website."
+  >
+    Privacy <em class="text-cyan-soft">notice</em>.
+  </PageHero>
+  <section class="section-y">
+    <div class="container-site grid gap-12 lg:grid-cols-12">
+      <aside class="lg:col-span-3">
+        <div class="lg:sticky lg:top-32">
+          {!isPlaceholder(privacy.updated) && (
+            <p class="text-sm text-slate">
+              Effective: <Text text={privacy.updated} />
+            </p>
+          )}
+          <nav aria-label="Sections" class="mt-6 hidden lg:block">
+            <ul class="space-y-2 text-sm">
+              {privacy.sections.map((s, i) => (
+                <li>
+                  <a href={`#p-${i}`} class="text-ink/70 hover:text-navy">
+                    {s.heading}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </aside>
+      <article class="max-w-3xl lg:col-span-8 lg:col-start-5">
+        {privacy.sections.map((s, i) => (
+          <section id={`p-${i}`} class="scroll-mt-28 border-b border-line py-8 first:pt-0 last:border-b-0">
+            <h2 class="text-h3 text-navy">{s.heading}</h2>
+            {s.body.map((p) => (
+              <p class="mt-4 leading-relaxed text-ink/80">
+                <Text text={p} />
+              </p>
+            ))}
+          </section>
+        ))}
+      </article>
+    </div>
+  </section>
+</BaseLayout>

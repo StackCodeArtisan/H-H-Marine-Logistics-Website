@@ -1,0 +1,124 @@
+---
+import "@/styles/global.css";
+import { getImage } from "astro:assets";
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import MobileActionBar from "@/components/layout/MobileActionBar.astro";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat.astro";
+import { images } from "@/data/images";
+import { company, contact } from "@/data/site";
+// Preloaded so the hero headline renders in its final fonts (prevents layout shift on font swap).
+import serifItalic from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2?url";
+import serif from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Hide from search engines (e.g. internal review pages) */
+  noindex?: boolean;
+}
+const { title, description = company.metaDescription, noindex = false } = Astro.props;
+const fullTitle = title
+  ? `${title} | ${company.name}`
+  : `${company.name} | Maritime & Logistics Consultancy in Nigeria`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site);
+const ogImage = await getImage({ src: images.heroPort.src, width: 1200, height: 630, format: "jpg", fit: "cover" });
+
+// Organization structured data — verified facts only.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: company.name,
+  alternateName: [company.shortName, company.formerName],
+  description: company.metaDescription,
+  url: Astro.site?.toString(),
+  logo: new URL("/images/brand/logo.svg", Astro.site).toString(),
+  telephone: contact.phoneHref.replace("tel:", ""),
+  email: contact.email,
+  foundingDate: "2000-10",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "6A Hinderer Street, off Oduduwa Road, GRA Apapa",
+    addressLocality: "Lagos",
+    addressCountry: "NG",
+  },
+  areaServed: "NG",
+};
+---
+
+<!doctype html>
+<html lang="en-NG" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    {[serif, serifItalic].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#071B33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-svh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+    <a
+      href="#main"
+      class="sr-only z-[70] rounded-full bg-white px-5 py-3 font-semibold text-navy focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+    <MobileActionBar />
+    <script>
+      // Scroll reveals — progressive enhancement (content is visible without JS; see .js rules in global.css).
+      // IntersectionObserver for normal scrolling, plus a scroll check so anything already scrolled past
+      // (fast jumps, anchor links, "Back to top") is never left hidden.
+      const pending = new Set(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+      const reveal = (el: Element) => {
+        el.classList.add("is-revealed");
+        pending.delete(el as HTMLElement);
+        io.unobserve(el);
+      };
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => (e.isIntersecting || e.boundingClientRect.top < 0) && reveal(e.target)),
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      pending.forEach((el) => io.observe(el));
+      let queued = false;
+      const sweep = () => {
+        queued = false;
+        const limit = window.innerHeight * 0.95;
+        pending.forEach((el) => el.getBoundingClientRect().top < limit && reveal(el));
+        if (!pending.size) window.removeEventListener("scroll", onScroll);
+      };
+      const onScroll = () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(sweep);
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("beforeprint", () => pending.forEach(reveal));
+    </script>
+  </body>
+</html>

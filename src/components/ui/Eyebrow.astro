@@ -1,0 +1,18 @@
+---
+/** Section label (small uppercase text). The decorative rule before it was removed at the client's request. */
+interface Props {
+  tone?: "dark" | "light";
+  /** Kept for compatibility with existing callers; no longer used. */
+  animate?: boolean;
+  class?: string;
+}
+const { tone = "dark", class: className = "" } = Astro.props;
+---
+
+<p
+  class:list={["text-eyebrow flex items-center gap-3", tone === "dark" ? "text-cyan-ink" : "text-cyan-soft", className]}
+>
+  <span>
+    <slot />
+  </span>
+</p>

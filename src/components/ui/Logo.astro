@@ -1,0 +1,23 @@
+---
+/**
+ * Logo — rebuilt as SVG from the company letterhead (original colours).
+ * Replace /public/images/brand/logo*.svg with the client's original vector
+ * artwork when supplied.
+ */
+interface Props {
+  tone?: "color" | "white";
+  class?: string;
+  eager?: boolean;
+}
+const { tone = "color", class: className = "h-10", eager = false } = Astro.props;
+---
+
+<img
+  src={tone === "white" ? "/images/brand/logo-white.svg" : "/images/brand/logo.svg"}
+  alt="H.H. Marine & Logistics Ltd, Strategy & Execution"
+  width="772"
+  height="94"
+  class:list={["w-auto select-none", className]}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+/>

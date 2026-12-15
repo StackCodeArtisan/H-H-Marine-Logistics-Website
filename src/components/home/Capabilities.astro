@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import ArrowLink from "@/components/ui/ArrowLink.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { capabilities } from "@/data/home";
+import { images } from "@/data/images";
+---
+
+<section aria-labelledby="capabilities-heading" class="section-y">
+  <div class="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+    <figure class="relative lg:col-span-6" data-reveal>
+      <div class="aspect-[4/3] overflow-hidden rounded-[1.25rem] lg:aspect-[5/6]">
+        <Image
+          quality={72}
+          src={images.containerStacks.src}
+          alt={images.containerStacks.alt}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          class="h-full w-full object-cover"
+        />
+      </div>
+      <figcaption class="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs text-slate backdrop-blur">
+        Illustrative image
+      </figcaption>
+    </figure>
+
+    <div class="lg:col-span-6 lg:pl-6 xl:pl-12">
+      <div data-reveal>
+        <Eyebrow>{capabilities.eyebrow}</Eyebrow>
+        <h2 id="capabilities-heading" class="text-h2 mt-6 text-navy">
+          {capabilities.heading}
+        </h2>
+        <p class="mt-6 text-[1.0625rem] leading-relaxed text-ink/75">{capabilities.intro}</p>
+      </div>
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2" data-reveal style="--reveal-delay:120ms">
+        {capabilities.items.map((c) => (
+          <li class="flex items-center gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition-colors duration-300 hover:border-cyan/50 hover:bg-mist">
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-mist text-navy">
+              <Icon name={c.icon} class="size-5" />
+            </span>
+            <span class="font-medium text-navy">{c.title}</span>
+          </li>
+        ))}
+      </ul>
+      <ArrowLink href="/operations" class="mt-9">
+        Operations &amp; capabilities
+      </ArrowLink>
+    </div>
+  </div>
+</section>

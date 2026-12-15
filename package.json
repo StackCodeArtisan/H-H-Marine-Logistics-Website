@@ -1,0 +1,43 @@
+{
+  "name": "hh-marine-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:release": "npm run check:content && astro check && astro build",
+    "build:review": "cross-env PUBLIC_SHOW_CONTENT_FLAGS=1 astro build",
+    "build:profile": "node scripts/build-company-profile.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:content": "tsx scripts/check-content.ts",
+    "format": "prettier --write .",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vue": "^7.1.2",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/dm-serif-display": "^5.3.0",
+    "@lucide/astro": "^1.71.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.7",
+    "lucide-vue-next": "^1.0.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "cross-env": "^10.1.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tsx": "^4.23.15",
+    "typescript": "5.9"
+  }
+}

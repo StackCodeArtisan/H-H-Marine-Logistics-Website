@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<title>H.H. Marine &amp; Logistics Ltd | Company Profile</title>
+<!--
+  Print template for the downloadable company profile.
+  Built into public/docs/hh-marine-company-profile.pdf by scripts/build-company-profile.mjs.
+
+  CONTENT RULE: the four paragraphs below are the client's original company profile, word for
+  word (including the original spelling). Do not edit them here. Change only layout and styling.
+  The original document is kept at docs/source/hh-marine-company-profile-original.pdf.
+-->
+<style>
+  @font-face {
+    font-family: "DM Serif Display";
+    src: url("../../node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal;
+  }
+  @font-face {
+    font-family: "DM Serif Display";
+    src: url("../../node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2") format("woff2");
+    font-weight: 400; font-style: italic;
+  }
+  /* Static Inter weights (not the variable font) so the PDF embeds clean TrueType fonts. */
+  @font-face { font-family: "Inter"; src: url("./fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Inter"; src: url("./fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Inter"; src: url("./fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+
+  :root {
+    --navy: #071b33; --ocean: #0b2d4d; --blue: #164b70; --cyan: #20c4d8; --cyan-ink: #0e8a9b;
+    --mist: #f4f7fa; --slate: #667085; --ink: #152536; --line: #dfe6ee;
+    --m: 20mm; /* outer margin */
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Inter", sans-serif; color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-feature-settings: "ss01", "cv11";
+  }
+  .page {
+    position: relative; width: 210mm; height: 297mm; overflow: hidden;
+    break-after: page; page-break-after: always;
+  }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .serif { font-family: "DM Serif Display", serif; font-weight: 400; }
+  img { display: block; }
+
+  /* Running header and footer (inner pages) */
+  .run-head, .run-foot {
+    position: absolute; left: var(--m); right: var(--m);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 7.4pt; letter-spacing: 0.16em; text-transform: uppercase; z-index: 5;
+  }
+  .run-head { top: 13mm; }
+  .run-head .brand { display: flex; align-items: center; gap: 3.2mm; letter-spacing: 0.12em; }
+  .run-head .brand img { height: 4.6mm; width: auto; }
+  .run-foot { bottom: 12mm; padding-top: 3.2mm; border-top: 0.25mm solid currentColor; }
+  .run-foot .num { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+  .run-foot .num b { font-weight: 600; }
+  .on-dark { color: rgba(255,255,255,0.72); }
+  .on-dark.run-foot { border-color: rgba(255,255,255,0.18); }
+  .on-light { color: var(--slate); }
+  .on-light.run-foot { border-color: var(--line); }
+
+  .eyebrow {
+    font-size: 7.6pt; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;
+  }
+  .idx {
+    font-family: "DM Serif Display", serif; font-size: 30pt; line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+  .rule { width: 16mm; height: 0.7mm; background: var(--cyan); border-radius: 1mm; }
+
+  /* ---------- 1. Cover ---------- */
+  .cover { background: var(--navy); color: #fff; }
+  .cover .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .cover .shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7,27,51,0.78) 0%, rgba(7,27,51,0.25) 26%, rgba(7,27,51,0.18) 42%, rgba(7,27,51,0.86) 64%, #071b33 82%);
+  }
+  .cover .contours { position: absolute; left: -20mm; right: -20mm; bottom: -30mm; width: 250mm; opacity: 0.22; }
+  .cover .logo { position: absolute; top: 18mm; left: var(--m); width: 92mm; height: auto; }
+  .cover .frame { position: absolute; top: 14mm; bottom: 14mm; right: 14mm; width: 0.25mm; background: rgba(255,255,255,0.22); }
+  .cover .body { position: absolute; left: var(--m); right: 30mm; bottom: 34mm; }
+  .cover .eyebrow { color: var(--cyan); }
+  .cover h1 {
+    margin-top: 7mm; font-size: 47pt; line-height: 1.02; letter-spacing: 0.004em; color: #fff;
+  }
+  .cover .tag { margin-top: 9mm; display: flex; align-items: center; gap: 5mm; }
+  .cover .tag span { font-family: "DM Serif Display", serif; font-style: italic; font-size: 13pt; color: rgba(255,255,255,0.82); }
+  .cover .base {
+    position: absolute; left: var(--m); right: 30mm; bottom: 14mm;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 3.2mm; border-top: 0.25mm solid rgba(255,255,255,0.2);
+    font-size: 7.2pt; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.6);
+  }
+
+  /* ---------- 2. Company (paragraphs 1 and 2) ---------- */
+  .p2 .band { position: absolute; top: 0; left: 0; right: 0; height: 104mm; overflow: hidden; background: var(--ocean); }
+  .p2 .band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .p2 .band::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7,27,51,0.72) 0%, rgba(7,27,51,0.08) 38%, rgba(7,27,51,0) 60%, rgba(7,27,51,0.35) 100%);
+  }
+  .p2 .stack { position: absolute; top: 120mm; left: var(--m); right: var(--m); }
+  .section { display: grid; grid-template-columns: 26mm 1fr; column-gap: 8mm; }
+  .section .idx { color: var(--cyan-ink); padding-top: 1mm; }
+  .p2 .lead { font-size: 19.5pt; line-height: 1.32; color: var(--navy); letter-spacing: -0.002em; }
+  .divider { margin: 13mm 0 12mm 34mm; height: 0.25mm; background: var(--line); position: relative; }
+  .divider::before { content: ""; position: absolute; left: 0; top: -0.25mm; width: 16mm; height: 0.75mm; background: var(--cyan); border-radius: 1mm; }
+  .body-text { font-size: 11.4pt; line-height: 1.72; color: rgba(21,37,54,0.86); }
+
+  /* ---------- 3. Leadership background (paragraphs 3 and 4) ---------- */
+  .p3 { background: var(--navy); color: #fff; }
+  .p3 .contours { position: absolute; top: -10mm; right: -60mm; width: 260mm; opacity: 0.16; }
+  .p3 .glow { position: absolute; top: -60mm; left: -40mm; width: 180mm; height: 180mm; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(32,196,216,0.12), rgba(32,196,216,0)); }
+  .p3 .stack { position: absolute; top: 34mm; left: var(--m); right: var(--m); }
+  .p3 .section .idx { color: var(--cyan); }
+  .p3 .body-text { font-size: 11.6pt; line-height: 1.8; color: rgba(255,255,255,0.84); }
+  .p3 .policy {
+    color: var(--cyan); font-weight: 600; font-size: 0.9em; letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .p3 .figure { margin: 14mm 0 0 34mm; height: 72mm; border-radius: 3mm; overflow: hidden; position: relative; }
+  .p3 .figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .p3 .figure::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 0.25mm rgba(255,255,255,0.14); border-radius: 3mm; }
+  .p3 .closing { margin-top: 13mm; }
+  .p3 .closing p { font-size: 17pt; line-height: 1.4; color: #fff; }
+
+  /* ---------- 4. Back cover ---------- */
+  .back { background: var(--mist); }
+  .back .contours { position: absolute; left: -30mm; bottom: -40mm; width: 280mm; opacity: 0.55; }
+  .back .center { position: absolute; left: 0; right: 0; top: 108mm; display: flex; flex-direction: column; align-items: center; }
+  .back .center img { width: 112mm; height: auto; }
+  .back .center .rule { margin-top: 13mm; }
+  .back .center .name { margin-top: 8mm; font-size: 8.4pt; font-weight: 600; letter-spacing: 0.3em; color: var(--navy); }
+  .back .note {
+    position: absolute; left: var(--m); right: var(--m); bottom: 14mm; text-align: center;
+    font-size: 6.6pt; letter-spacing: 0.06em; color: var(--slate);
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="page cover">
+  <img class="photo" src="./.build/cover.jpg" alt="" />
+  <div class="shade"></div>
+  <img class="contours" src="../../public/images/brand/contours-dark.svg" alt="" />
+  <div class="frame"></div>
+  <img class="logo" src="../../public/images/brand/logo-white.svg" alt="H.H. Marine &amp; Logistics Ltd" />
+  <div class="body">
+    <p class="eyebrow">Company Profile</p>
+    <h1 class="serif">HH MARINE &amp;<br />LOGISTICS LTD</h1>
+    <div class="tag"><div class="rule"></div><span>Strategy &amp; Execution</span></div>
+  </div>
+  <div class="base"><span>Since Oct. 2000</span><span>RC 393757</span></div>
+</section>
+
+<!-- 2 · Paragraphs 1 and 2 -->
+<section class="page p2">
+  <div class="band"><img src="./.build/band.jpg" alt="" /></div>
+  <div class="run-head on-dark">
+    <span class="brand"><img src="../../public/images/brand/logo-mark-white.svg" alt="" />H.H. Marine &amp; Logistics Ltd</span>
+    <span>Company Profile</span>
+  </div>
+  <div class="stack">
+    <div class="section">
+      <span class="idx">01</span>
+      <p class="lead serif">We are H.H. Marine &amp; Logistics Ltd formally HH Nigeria Ltd a limited liability company registered by the Corporate Affairs Commission since Oct. 2000 with registration No. 393757</p>
+    </div>
+    <div class="divider"></div>
+    <div class="section">
+      <span class="idx">02</span>
+      <p class="body-text">We operate in the Nigerian Maritime, Logistics and Supply chain space as a leading provider of consultancy and other professional services and delivering exceptional results. With strong commitment to service delivery, we have established ourselves as trusted and reliable partners particularly in the maritime industry leveraging our expertise and wide network to drive success for our customers and stakeholders.</p>
+    </div>
+  </div>
+  <div class="run-foot on-light"><span>H.H. Marine &amp; Logistics Ltd</span><span class="num"><b>02</b> / 04</span></div>
+</section>
+
+<!-- 3 · Paragraphs 3 and 4 -->
+<section class="page p3">
+  <div class="glow"></div>
+  <img class="contours" src="../../public/images/brand/contours-dark.svg" alt="" />
+  <div class="run-head on-dark">
+    <span class="brand"><img src="../../public/images/brand/logo-mark-white.svg" alt="" />H.H. Marine &amp; Logistics Ltd</span>
+    <span>Company Profile</span>
+  </div>
+  <div class="stack">
+    <div class="section">
+      <span class="idx">03</span>
+      <p class="body-text">Our lead consultant and CEO spent his entire career with the Nigerian Ports Authority. He led several policy reforms and implementation such as <span class="policy">BARGE LICENCING</span>, <span class="policy">EMPTY CONTAINER POLICY</span>, <span class="policy">EXPORT PROCESSING TERMINAL</span> AND THE <span class="policy">SUPERVISION OF THE FAMOUS</span> <span class="policy">ELECTRONIC CALL UP SYSTEM</span> during his years in public service. The combination of theses policy deployments has completely changed the landscape of cargp operations in Lagos ports bringing improved traffic management and port efficiency.</p>
+    </div>
+    <div class="figure"><img src="./.build/figure.jpg" alt="" /></div>
+    <div class="section closing">
+      <span class="idx">04</span>
+      <p class="serif">Since retirement from public service, he has pivoted into consulting and is working with a with a team of professionals to offer support that will continue to bring value to the maritime logistics ecosystem</p>
+    </div>
+  </div>
+  <div class="run-foot on-dark"><span>H.H. Marine &amp; Logistics Ltd</span><span class="num"><b>03</b> / 04</span></div>
+</section>
+
+<!-- 4 · Back cover -->
+<section class="page back">
+  <img class="contours" src="../../public/images/brand/contours-light.svg" alt="" />
+  <div class="center">
+    <img src="../../public/images/brand/logo.svg" alt="H.H. Marine &amp; Logistics Ltd" />
+    <div class="rule"></div>
+    <p class="name">HH MARINE &amp; LOGISTICS LTD</p>
+  </div>
+  <p class="note">Photography is illustrative.</p>
+</section>
+
+</body>
+</html>

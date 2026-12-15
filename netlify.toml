@@ -1,0 +1,61 @@
+# Netlify configuration — TEMPORARY CLIENT-REVIEW PREVIEW ONLY.
+# The intended production host is Cloudflare Pages (see README). This file is read only by
+# Netlify and has no effect on the Cloudflare build. Safe to delete once the review is complete.
+
+[build]
+  # Public build: no internal review markers. Outstanding client items are tracked internally
+  # with "npm run check:content" (see README), never shown on the website.
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 requires Node.js 22.23.4 or newer (only used if Netlify builds the site itself).
+  NODE_VERSION = "22.23.4"
+
+# Temporary preview: keep it out of search engines.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Fingerprinted build assets (CSS, JS, fonts, optimised images) never change — cache for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Pages are built as /about.html etc. Netlify serves them at /about automatically.
+# These send "/about/" (with a trailing slash) to the same page instead of a 404.
+# Listed explicitly: a wildcard rule (/:page/) makes Netlify loop on unknown URLs,
+# because it matches redirect paths with or without the trailing slash.
+[[redirects]]
+  from = "/about/"
+  to = "/about"
+  status = 301
+[[redirects]]
+  from = "/services/"
+  to = "/services"
+  status = 301
+[[redirects]]
+  from = "/operations/"
+  to = "/operations"
+  status = 301
+[[redirects]]
+  from = "/projects/"
+  to = "/projects"
+  status = 301
+[[redirects]]
+  from = "/request-a-quote/"
+  to = "/request-a-quote"
+  status = 301
+[[redirects]]
+  from = "/contact/"
+  to = "/contact"
+  status = 301
+[[redirects]]
+  from = "/privacy/"
+  to = "/privacy"
+  status = 301

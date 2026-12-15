@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { experience } from "@/data/experience";
+import { images } from "@/data/images";
+
+/**
+ * Industry experience band. Replaces any personal/CEO profile: the leadership's
+ * NPA background is told as company context, with the initiatives clearly
+ * attributed to prior public service (never presented as company projects).
+ */
+const npa = experience.npaBackground;
+---
+
+<section aria-labelledby="experience-heading" class="section-y relative isolate overflow-hidden bg-navy text-white">
+  <Image
+    quality={72}
+    src={images.portCranes.src}
+    alt=""
+    widths={[960, 1600, 2400]}
+    sizes="100vw"
+    class="absolute inset-0 -z-20 h-full w-full object-cover opacity-25"
+  />
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-br from-navy via-navy/92 to-ocean/90"></div>
+  <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.1]"></div>
+
+  <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-5" data-reveal>
+      <Eyebrow tone="light">Industry experience</Eyebrow>
+      <h2 id="experience-heading" class="text-h2 mt-6 text-white">
+        {experience.heading}
+      </h2>
+      <p class="mt-7 text-[1.0625rem] leading-relaxed text-on-dark">{experience.background}</p>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7" data-reveal style="--reveal-delay:120ms">
+      <div class="glass rounded-[1.5rem] p-7 sm:p-9">
+        <p class="text-eyebrow text-cyan-soft">{npa.label}</p>
+        <p class="mt-3 text-sm text-white/65 italic">{npa.attribution}</p>
+        <p class="mt-6 text-white/85">{npa.intro}</p>
+        <ol class="relative mt-7 space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[1.375rem] before:w-px before:bg-gradient-to-b before:from-cyan/70 before:to-cyan/10">
+          {npa.initiatives.map((item) => (
+            <li class="relative flex items-center gap-5">
+              <span class="relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full border border-cyan/40 bg-navy text-cyan-soft">
+                <Icon name={item.icon} class="size-5" />
+              </span>
+              <span class="font-serif text-[1.35rem] leading-tight text-white sm:text-2xl">{item.title}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 border-t border-white/12 pt-6 leading-relaxed text-on-dark">{npa.outcome}</p>
+      </div>
+    </div>
+  </div>
+</section>

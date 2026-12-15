@@ -1,0 +1,30 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  href: string;
+  tone?: "dark" | "light";
+  class?: string;
+}
+const { href, tone = "dark", class: className = "" } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    "group/link inline-flex items-center gap-2 text-sm font-semibold",
+    tone === "dark" ? "text-navy" : "text-white",
+    className,
+  ]}
+>
+  <span class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-(--ease-tide) group-hover/link:bg-[length:100%_1px]">
+    <slot />
+  </span>
+  <Icon
+    name="arrow-right"
+    class:list={[
+      "size-4 transition-transform duration-300 group-hover/link:translate-x-1",
+      tone === "dark" ? "text-cyan-ink" : "text-cyan",
+    ]}
+    strokeWidth={2}
+  />
+</a>

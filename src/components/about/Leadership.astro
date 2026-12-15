@@ -1,0 +1,175 @@
+---
+import { Image } from "astro:assets";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { images } from "@/data/images";
+import { ceoProfile as ceo } from "@/data/leadership";
+
+/**
+ * Primary executive leadership profile for Mr Ayodele Durowaiye (CEO).
+ * Visually consistent with the Charted Waters editorial system and TechnicalAssociates,
+ * with executive masthead prominence. Uses an approved portrait only if supplied;
+ * otherwise renders a clean text-based monogram frame (no stock or scraped photos).
+ */
+const portraitImg = ceo.portrait ? images[ceo.portrait] : null;
+---
+
+<section aria-labelledby="leadership-heading" class="section-y">
+  <div class="container-site">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+      <div class="lg:col-span-7">
+        <Eyebrow>{ceo.eyebrow}</Eyebrow>
+        <h2 id="leadership-heading" class="text-h2 mt-6 text-navy">
+          {ceo.heading}
+        </h2>
+      </div>
+      <p class="text-[1.0625rem] leading-relaxed text-ink/75 lg:col-span-5">
+        {ceo.intro}
+      </p>
+    </div>
+
+    <article
+      aria-labelledby="ceo-name"
+      class="mt-12 overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-[0_24px_60px_-34px_rgb(7_27_51/0.22)] lg:mt-14"
+      data-reveal
+      style="--reveal-delay:100ms"
+    >
+      <!-- Executive Masthead -->
+      <header class="relative isolate overflow-hidden border-b border-line bg-navy px-7 py-9 text-white sm:px-10 sm:py-11 lg:px-12">
+        <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.14]"></div>
+        <div class="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+            {portraitImg ? (
+              <figure class="size-24 shrink-0 overflow-hidden rounded-2xl border border-white/20 sm:size-28">
+                <Image
+                  quality={80}
+                  src={portraitImg.src}
+                  alt={`${ceo.name}, ${ceo.designation}`}
+                  widths={[240, 480]}
+                  sizes="112px"
+                  class="h-full w-full object-cover object-top"
+                />
+              </figure>
+            ) : (
+              <div
+                aria-hidden="true"
+                class="flex size-20 shrink-0 items-center justify-center rounded-2xl border border-cyan/35 bg-ocean/70 font-serif text-3xl tracking-tight text-cyan-soft sm:size-24"
+              >
+                {ceo.initials}
+              </div>
+            )}
+
+            <div>
+              <p class="text-eyebrow text-cyan-soft">Executive Leadership</p>
+              <h3 id="ceo-name" class="mt-2.5 font-serif text-[2.1rem] leading-tight text-white sm:text-[2.75rem]">
+                {ceo.name}
+              </h3>
+              <p class="mt-2 text-base font-medium text-white/90 sm:text-lg">
+                {ceo.designation} · <span class="text-white/75">{ceo.companyLine}</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-3 lg:items-end">
+            <a
+              href={ceo.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+            >
+              LinkedIn profile
+              <Icon name="arrow-up-right" class="size-4 text-cyan-soft" strokeWidth={2} />
+            </a>
+            {!portraitImg && (
+              <span class="text-xs text-white/55">Text-based executive profile</span>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <!-- Editorial 2-column body -->
+      <div class="grid divide-y divide-line lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        <!-- Left column: Executive Overview & Historical NPA Background -->
+        <div class="divide-y divide-line lg:col-span-7">
+          <section aria-labelledby="ceo-overview-heading" class="p-7 sm:p-10 lg:p-12">
+            <div class="flex items-baseline justify-between gap-4">
+              <h4 id="ceo-overview-heading" class="text-eyebrow text-cyan-ink">Executive Overview</h4>
+              <span class="font-mono text-xs text-slate tabular-nums">01</span>
+            </div>
+            <div class="mt-6 space-y-4 text-[1.03125rem] leading-relaxed text-ink/85">
+              {ceo.executiveOverview.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <section aria-labelledby="ceo-experience-heading" class="p-7 sm:p-10 lg:p-12">
+            <div class="flex items-baseline justify-between gap-4">
+              <h4 id="ceo-experience-heading" class="text-eyebrow text-cyan-ink">
+                Prior Port &amp; Maritime Experience
+              </h4>
+              <span class="font-mono text-xs text-slate tabular-nums">02</span>
+            </div>
+            <p class="mt-4 text-sm text-slate italic">{ceo.npaBackgroundNote}</p>
+
+            <ol class="mt-6 divide-y divide-line">
+              {ceo.historicalRoles.map((role) => (
+                <li class="py-5 first:pt-0 last:pb-0">
+                  <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <h5 class="font-serif text-[1.25rem] leading-snug text-navy">{role.title}</h5>
+                    {role.period && (
+                      <span class="shrink-0 font-mono text-xs font-medium text-cyan-ink tabular-nums">
+                        {role.period}
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-1 text-sm font-medium text-slate">{role.organisation}</p>
+                  <p class="mt-2.5 leading-relaxed text-ink/80">{role.description}</p>
+                </li>
+              ))}
+            </ol>
+
+            <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+              {ceo.focusAreas.map((area) => (
+                <li class="flex items-start gap-3 rounded-xl bg-mist px-4 py-3.5 text-[0.9375rem] leading-snug text-navy">
+                  <span aria-hidden="true" class="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan"></span>
+                  <span>{area}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <!-- Right column: Education & Corporate Mandate -->
+        <div class="divide-y divide-line bg-mist/40 lg:col-span-5">
+          <section aria-labelledby="ceo-edu-heading" class="p-7 sm:p-10 lg:p-12">
+            <div class="flex items-baseline justify-between gap-4">
+              <h4 id="ceo-edu-heading" class="text-eyebrow text-cyan-ink">Academic Qualifications</h4>
+              <span class="font-mono text-xs text-slate tabular-nums">03</span>
+            </div>
+            <ol class="mt-6 divide-y divide-line">
+              {ceo.academicQualifications.map((q) => (
+                <li class="py-5 first:pt-0 last:pb-0">
+                  <h5 class="font-serif text-[1.2rem] leading-snug text-navy">{q.degree}</h5>
+                  {q.specialization && (
+                    <p class="mt-1.5 text-sm font-medium text-ink/85">{q.specialization}</p>
+                  )}
+                  {q.institution && <p class="mt-1 text-sm text-slate">{q.institution}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section aria-labelledby="ceo-mandate-heading" class="p-7 sm:p-10 lg:p-12">
+            <div class="flex items-baseline justify-between gap-4">
+              <h4 id="ceo-mandate-heading" class="text-eyebrow text-cyan-ink">Leadership Mandate</h4>
+              <span class="font-mono text-xs text-slate tabular-nums">04</span>
+            </div>
+            <div class="mt-6 rounded-xl border border-line bg-white p-6">
+              <p class="font-serif text-xl text-navy">{ceo.leadershipFocus.title}</p>
+              <p class="mt-3 leading-relaxed text-ink/80">{ceo.leadershipFocus.text}</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

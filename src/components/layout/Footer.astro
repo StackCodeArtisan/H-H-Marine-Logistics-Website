@@ -1,0 +1,155 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import Logo from "@/components/ui/Logo.astro";
+import Text from "@/components/ui/Text.astro";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon.astro";
+import { mainNav, quoteLink } from "@/data/navigation";
+import { services } from "@/data/services";
+import { company, contact, credit, documents, whatsappLink } from "@/data/site";
+import { isPlaceholder } from "@/lib/utils";
+
+const year = new Date().getFullYear(); // build year — static site is rebuilt on each deploy
+const link = "text-on-dark transition-colors hover:text-white";
+const heading = "text-eyebrow mb-6 text-cyan-soft";
+---
+
+<footer class="relative isolate overflow-hidden bg-navy-deep text-on-dark">
+  <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.16]"></div>
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-cyan/50 to-transparent"
+  ></div>
+
+  <div class="container-site grid gap-10 border-b border-white/10 pt-20 pb-14 lg:grid-cols-12 lg:items-end lg:pt-24">
+    <div class="lg:col-span-7">
+      <Logo tone="white" class="h-9 sm:h-11" />
+      <p class="mt-8 max-w-xl font-serif text-[1.7rem] leading-snug text-white sm:text-[2.1rem]">
+        Consultancy and professional services for Nigeria’s maritime, logistics and{" "}
+        <em class="text-cyan-soft">supply chain</em> sector.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+      <a
+        href={quoteLink.href}
+        class="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-navy transition-colors hover:bg-cyan-soft"
+      >
+        {quoteLink.label}
+        <Icon
+          name="arrow-up-right"
+          class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          strokeWidth={2}
+        />
+      </a>
+      <a
+        href={whatsappLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="glass inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold text-white hover:bg-white/15"
+      >
+        <WhatsAppIcon class="size-4 text-[#25D366]" /> WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="container-site grid grid-cols-2 gap-x-6 gap-y-12 py-16 text-[0.9375rem] lg:grid-cols-12">
+    <nav aria-label="Company links" class="lg:col-span-2">
+      <h2 class={heading}>Company</h2>
+      <ul class="space-y-1">
+        {[...mainNav.slice(1).filter((i) => i.href !== "/services"), quoteLink].map((i) => (
+          <li>
+            <a href={i.href} class:list={[link, "inline-block py-1.5"]}>
+              {i.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label="Service links" class="lg:col-span-3">
+      <h2 class={heading}>Services</h2>
+      <ul class="space-y-1">
+        {services.map((s) => (
+          <li>
+            <a href={`/services#${s.slug}`} class:list={[link, "inline-block py-1.5"]}>
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="col-span-2 lg:col-span-4">
+      <h2 class={heading}>Head office</h2>
+      <address class="space-y-4 not-italic">
+        <p class="flex gap-3">
+          <Icon name="map-pin" class="mt-1 size-4 shrink-0 text-cyan" />
+          <span>
+            {contact.addressLines.map((l) => (
+              <span class="block">{l}</span>
+            ))}
+          </span>
+        </p>
+        <p>
+          <a href={contact.phoneHref} class:list={[link, "flex items-center gap-3"]}>
+            <Icon name="phone" class="size-4 text-cyan" />
+            {contact.phoneDisplay}
+          </a>
+        </p>
+        <p>
+          <a href={`mailto:${contact.email}`} class:list={[link, "flex items-center gap-3 break-all"]}>
+            <Icon name="mail" class="size-4 text-cyan" />
+            {contact.email}
+          </a>
+        </p>
+        {/* Business hours appear only once the client has supplied them */}
+        {!isPlaceholder(contact.businessHours) && (
+          <p class="flex items-center gap-3 text-sm">
+            <Icon name="clock" class="size-4 text-cyan" />
+            <Text text={contact.businessHours} />
+          </p>
+        )}
+      </address>
+    </div>
+    <div class="col-span-2 lg:col-span-3">
+      <h2 class={heading}>Downloads</h2>
+      <a
+        href={documents.companyProfile}
+        download
+        class="group flex items-center gap-4 rounded-2xl border border-white/10 p-4 transition-colors hover:border-cyan/50 hover:bg-white/5"
+      >
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/8 text-cyan">
+          <Icon name="file-text" />
+        </span>
+        <span class="text-sm">
+          <span class="block font-semibold text-white">Company profile</span>
+          <span class="text-on-dark/80">PDF · Download</span>
+        </span>
+        <Icon name="download" class="ml-auto size-4 text-on-dark transition-transform group-hover:translate-y-0.5" />
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col gap-4 py-7 text-[0.8125rem] text-on-dark/80 md:flex-row md:items-center md:justify-between">
+      <p>
+        © {year} {company.name} · CAC RC {company.rcNumber} · Formerly {company.formerName}
+      </p>
+      <p class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a href="/privacy" class="hover:text-white">
+          Privacy notice
+        </a>
+        <span>
+          Website by{" "}
+          {isPlaceholder(credit.href) ? (
+            <span class="text-white/85">{credit.name}</span>
+          ) : (
+            <a href={credit.href} class="text-white/85 hover:text-white" target="_blank" rel="noopener">
+              {credit.name}
+            </a>
+          )}
+        </span>
+        <a href="#top" class="inline-flex items-center gap-1.5 hover:text-white">
+          Back to top <Icon name="arrow-up-right" class="size-3.5 -rotate-45" strokeWidth={2} />
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

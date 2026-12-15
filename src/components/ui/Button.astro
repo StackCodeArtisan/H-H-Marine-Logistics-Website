@@ -1,0 +1,61 @@
+---
+import Icon from "./Icon.astro";
+
+/**
+ * Link styled as a button.
+ *  primary — navy, on light backgrounds
+ *  light   — white, primary action on dark / photographic backgrounds
+ *  glass   — translucent outline, secondary on dark
+ *  outline — navy outline, secondary on light
+ *  cyan    — accent (navy text: white-on-cyan fails contrast)
+ */
+interface Props {
+  href: string;
+  variant?: "primary" | "light" | "glass" | "outline" | "cyan";
+  size?: "md" | "lg";
+  arrow?: boolean;
+  external?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  arrow = false,
+  external = false,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const variants = {
+  primary: "bg-navy text-white hover:bg-blue shadow-[0_12px_30px_-14px_rgb(7_27_51/0.7)]",
+  light: "bg-white text-navy hover:bg-cyan-soft shadow-[0_12px_30px_-14px_rgb(0_0_0/0.55)]",
+  glass: "glass text-white hover:bg-white/15 hover:border-white/35",
+  outline: "border border-navy/20 text-navy hover:border-navy hover:bg-navy hover:text-white",
+  cyan: "bg-cyan text-navy hover:bg-cyan-soft",
+};
+const sizes = { md: "h-11 px-5 text-[0.9375rem]", lg: "h-14 px-7 text-base" };
+---
+
+<a
+  href={href}
+  class:list={[
+    "group/btn inline-flex items-center justify-center gap-2.5 rounded-full font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-300 ease-(--ease-tide) active:scale-[0.98]",
+    variants[variant],
+    sizes[size],
+    className,
+  ]}
+  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+  {...rest}
+>
+  <slot name="icon" />
+  <slot />
+  {arrow && (
+    <Icon
+      name="arrow-right"
+      class="size-4 transition-transform duration-300 group-hover/btn:translate-x-1"
+      strokeWidth={2}
+    />
+  )}
+</a>

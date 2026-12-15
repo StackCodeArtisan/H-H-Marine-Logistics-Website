@@ -1,0 +1,20 @@
+---
+/** Floating WhatsApp button — tablet and desktop (phones use MobileActionBar). */
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon.astro";
+import { whatsappLink } from "@/data/site";
+---
+
+<a
+  href={whatsappLink()}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp (opens in a new tab)"
+  class="group fixed right-6 bottom-6 z-40 hidden items-center gap-3 md:flex"
+>
+  <span class="pointer-events-none translate-x-2 rounded-full bg-navy/90 px-4 py-2 text-sm font-medium text-white opacity-0 shadow-lg backdrop-blur transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+    Chat on WhatsApp
+  </span>
+  <span class="flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-10px_rgb(18_140_70/0.7)] transition-transform duration-300 group-hover:scale-105">
+    <WhatsAppIcon class="size-7" />
+  </span>
+</a>

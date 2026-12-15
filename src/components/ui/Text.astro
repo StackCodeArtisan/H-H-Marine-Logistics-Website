@@ -1,0 +1,25 @@
+---
+/**
+ * Renders a string that may contain [[placeholders]]. In review builds each
+ * placeholder is highlighted so it can never pass for real company information;
+ * release builds are blocked by `npm run check:content`.
+ */
+import { SHOW_CONTENT_FLAGS } from "@/lib/flags";
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(\[\[.+?\]\])/g).map((p) => {
+  const m = p.match(/^\[\[(.+)\]\]$/);
+  return m ? { ph: true, value: m[1] } : { ph: false, value: p };
+});
+---
+
+{parts.map((p) =>
+  p.ph && SHOW_CONTENT_FLAGS ? (
+    <mark class="ph" title="Awaiting client information">
+      {p.value}
+    </mark>
+  ) : (
+    p.value
+  ),
+)}

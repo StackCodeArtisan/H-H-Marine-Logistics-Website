@@ -1,0 +1,24 @@
+---
+import ArrowLink from "@/components/ui/ArrowLink.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" noindex>
+  <section class="contours-light bg-navy pt-48 pb-32 text-white">
+    <div class="container-site max-w-3xl">
+      <p class="text-eyebrow text-cyan-soft">404</p>
+      <h1 class="text-h1 mt-6">This page is off the chart.</h1>
+      <p class="text-lead mt-6 text-white/80">
+        The page you are looking for may have moved. Try the homepage or our services.
+      </p>
+      <div class="mt-8 flex gap-8">
+        <ArrowLink href="/" tone="light">
+          Homepage
+        </ArrowLink>
+        <ArrowLink href="/services" tone="light">
+          Services
+        </ArrowLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

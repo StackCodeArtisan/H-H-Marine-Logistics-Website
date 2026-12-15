@@ -1,0 +1,69 @@
+---
+/** Name-based wrapper so content files can reference icons by string. */
+import {
+  Anchor,
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  ChevronDown,
+  Clock,
+  Compass,
+  Construction,
+  Container,
+  Download,
+  FileText,
+  Gauge,
+  Handshake,
+  Landmark,
+  Mail,
+  MapPin,
+  Menu,
+  Network,
+  Phone,
+  Route,
+  Scale,
+  Ship,
+  Users,
+  Warehouse,
+  X,
+} from "@lucide/astro";
+
+const icons = {
+  anchor: Anchor,
+  "arrow-right": ArrowRight,
+  "arrow-up-right": ArrowUpRight,
+  briefcase: BriefcaseBusiness,
+  "chevron-down": ChevronDown,
+  clock: Clock,
+  compass: Compass,
+  construction: Construction,
+  container: Container,
+  download: Download,
+  "file-text": FileText,
+  gauge: Gauge,
+  handshake: Handshake,
+  landmark: Landmark,
+  mail: Mail,
+  "map-pin": MapPin,
+  menu: Menu,
+  network: Network,
+  phone: Phone,
+  route: Route,
+  scale: Scale,
+  ship: Ship,
+  users: Users,
+  warehouse: Warehouse,
+  x: X,
+} as const;
+
+export type IconName = keyof typeof icons;
+interface Props {
+  name: IconName;
+  class?: string;
+  strokeWidth?: number;
+}
+const { name, class: className = "size-5", strokeWidth = 1.6 } = Astro.props;
+const Cmp = icons[name];
+---
+
+<Cmp class={className} stroke-width={strokeWidth} aria-hidden="true" />

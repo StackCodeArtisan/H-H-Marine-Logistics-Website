@@ -1,0 +1,159 @@
+---
+import { Image } from "astro:assets";
+import EnquiryCTA from "@/components/home/EnquiryCTA.astro";
+import PageHero from "@/components/layout/PageHero.astro";
+import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Text from "@/components/ui/Text.astro";
+import { images } from "@/data/images";
+import { services } from "@/data/services";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { isPlaceholder, pad2 } from "@/lib/utils";
+---
+
+<BaseLayout
+  title="Services"
+  description="Barge operations, stevedoring services, shipping services, maritime consulting and engineering & technical consultancy from H.H. Marine & Logistics Ltd."
+>
+  <PageHero
+    breadcrumb="Services"
+    eyebrow="Our services"
+    intro="Marine and logistics operations paired with integrated marine, port, coastal and water engineering consultancy."
+    image="shipDock"
+  >
+    Marine &amp; logistics services and <em class="text-cyan-soft">engineering consultancy</em>.
+  </PageHero>
+
+  <!-- Service index (Wilhelmsen-style category entry points) -->
+  <nav aria-label="Services on this page" class="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-xl">
+    <ul class="container-site flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {services.map((s, i) => (
+        <li class="shrink-0">
+          <a
+            href={`#${s.slug}`}
+            class="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap text-ink/80 transition-colors hover:border-navy hover:text-navy"
+          >
+            <span class="font-mono text-xs text-cyan-ink">{pad2(i + 1)}</span>
+            {s.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="section-y space-y-24 lg:space-y-36">
+    {services.map((s, i) => {
+      const flip = i % 2 === 1;
+      return (
+        <section id={s.slug} aria-labelledby={`${s.slug}-heading`} class="scroll-mt-24">
+          <div class="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <figure class:list={["relative lg:col-span-6", flip && "lg:order-2 lg:col-start-7"]} data-reveal>
+              <div class="aspect-[4/3] overflow-hidden rounded-[1.25rem] lg:aspect-[5/4]">
+                <Image
+                  quality={72}
+                  src={images[s.image].src}
+                  alt={images[s.image].alt}
+                  widths={[640, 960, 1280]}
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <span class="absolute top-5 left-5 flex size-12 items-center justify-center rounded-full bg-white text-navy shadow-sm">
+                <Icon name={s.icon} class="size-5" />
+              </span>
+              <figcaption class="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs text-slate backdrop-blur">
+                Illustrative image
+              </figcaption>
+            </figure>
+
+            <div
+              class:list={["lg:col-span-6", flip ? "lg:order-1" : "lg:pl-4"]}
+              data-reveal
+              style="--reveal-delay:120ms"
+            >
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-sm text-cyan-ink tabular-nums">
+                  {pad2(i + 1)} / {pad2(services.length)}
+                </span>
+                <span class="text-eyebrow text-slate">· {s.category}</span>
+              </div>
+              <h2 id={`${s.slug}-heading`} class="text-h2 mt-4 text-navy">
+                {s.title}
+              </h2>
+              <p class="mt-6 text-[1.0625rem] leading-relaxed text-ink/80">{s.description}</p>
+
+              {s.relevance && (
+                <div class="mt-8 border-l-2 border-cyan pl-5">
+                  <h3 class="text-eyebrow text-cyan-ink">Why it matters</h3>
+                  <p class="mt-3 leading-relaxed text-ink/75">{s.relevance}</p>
+                </div>
+              )}
+
+              {s.expertise && s.expertise.length > 0 && (
+                <>
+                  <h3 class="text-eyebrow mt-8 text-cyan-ink">Our expertise</h3>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    {s.expertise.map((item) => (
+                      <div class="rounded-xl border border-line bg-white p-4">
+                        <h4 class="font-semibold text-navy">{item.title}</h4>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink/75">{item.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {/* Areas of support: placeholder items (awaiting the client) are never shown */}
+              {s.capabilities.some((c) => !isPlaceholder(c)) && (
+                <>
+                  <h3 class="text-eyebrow mt-8 text-slate">
+                    {s.expertise ? "Our services & capabilities" : "Key service areas"}
+                  </h3>
+                  <ul class="mt-4 grid gap-2.5 sm:grid-cols-2">
+                    {s.capabilities
+                      .filter((c) => !isPlaceholder(c))
+                      .map((c) => (
+                        <li class="flex items-start gap-3 rounded-xl bg-mist px-4 py-3 text-[0.95rem] text-navy">
+                          <span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-cyan"></span>
+                          <span>
+                            <Text text={c} />
+                          </span>
+                        </li>
+                      ))}
+                  </ul>
+                </>
+              )}
+
+              <Button href={`/request-a-quote?service=${s.slug}`} class="mt-9" arrow>
+                Enquire about this service
+              </Button>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <section aria-labelledby="unsure-heading" class="pb-24 sm:pb-28">
+    <div class="container-site">
+      <div
+        class="relative isolate overflow-hidden rounded-[1.5rem] bg-mist px-8 py-12 sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10"
+        data-reveal
+      >
+        <div class="max-w-2xl">
+          <h2 id="unsure-heading" class="text-h3 text-navy">
+            Not sure which service fits your requirement?
+          </h2>
+          <p class="mt-3 text-ink/75">
+            Describe what you are working on and we will advise on the right starting point.
+          </p>
+        </div>
+        <Button href="/contact" variant="outline" class="mt-6 shrink-0 lg:mt-0" arrow>
+          Talk to our team
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <EnquiryCTA />
+</BaseLayout>

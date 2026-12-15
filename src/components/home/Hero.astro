@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import Button from "@/components/ui/Button.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import { hero } from "@/data/home";
+import { images } from "@/data/images";
+import { services } from "@/data/services";
+import { company } from "@/data/site";
+import { pad2 } from "@/lib/utils";
+
+/**
+ * Cinematic full-bleed hero (Boskalis/DEME composition): illustrative port photograph,
+ * layered navy gradients, chart contours, headline bottom-left, and a service
+ * quick-link rail (Wilhelmsen-style category entry points). CSS-only motion.
+ */
+---
+
+<section
+  aria-labelledby="hero-heading"
+  class="relative isolate flex min-h-[max(660px,100svh)] flex-col justify-end overflow-hidden bg-navy text-white"
+>
+  <div aria-hidden="true" class="absolute inset-0 -z-20 overflow-hidden">
+    <Image
+      quality={75}
+      src={images.heroPort.src}
+      alt=""
+      widths={[640, 960, 1280, 1920, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full animate-kenburns object-cover object-[62%_center]"
+    />
+  </div>
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-[linear-gradient(95deg,rgb(7_27_51/0.95)_0%,rgb(7_27_51/0.8)_36%,rgb(7_27_51/0.35)_70%,rgb(7_27_51/0.2)_100%)]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-navy via-navy/55 to-transparent"
+  ></div>
+  <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.12] mix-blend-screen"></div>
+
+  <div class="container-site pt-32 pb-12 sm:pt-40 lg:pt-48 lg:pb-16">
+    <div class="max-w-[52rem]">
+      <Eyebrow tone="light" animate class="animate-rise [animation-delay:60ms]">
+        {hero.eyebrow}
+        <span class="hidden sm:inline"> · {hero.location}</span>
+      </Eyebrow>
+      <h1 id="hero-heading" class="text-display mt-6 animate-lift text-white sm:mt-7">
+        {hero.headline.lead} <em class="text-cyan-soft">{hero.headline.accent}</em> {hero.headline.tail}
+      </h1>
+      <p class="text-lead mt-6 max-w-[40rem] animate-lift text-white/80 sm:mt-8">
+        {company.description}
+      </p>
+      <div class="mt-8 flex animate-rise flex-col gap-3 [animation-delay:320ms] sm:mt-10 sm:flex-row sm:gap-4">
+        <Button href={hero.primaryCta.href} variant="light" size="lg" arrow>
+          {hero.primaryCta.label}
+        </Button>
+        <Button href={hero.secondaryCta.href} variant="glass" size="lg">
+          {hero.secondaryCta.label}
+        </Button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service quick-link rail (desktop) -->
+  <nav
+    aria-label="Our services"
+    class="relative hidden animate-rise border-t border-white/12 bg-navy/35 backdrop-blur-md [animation-delay:450ms] xl:block"
+  >
+    <ul class="container-site grid grid-cols-5">
+      {services.map((s, i) => (
+        <li class="border-l border-white/10 first:border-l-0">
+          <a
+            href={`/services#${s.slug}`}
+            class="group flex h-full flex-col gap-2 px-5 py-6 transition-colors first:pl-0 hover:bg-white/5 xl:px-6"
+          >
+            <span class="font-mono text-xs text-cyan-soft/80 tabular-nums">{pad2(i + 1)}</span>
+            <span class="flex items-center justify-between gap-3 text-[0.95rem] font-medium text-white/90 group-hover:text-white">
+              {s.title}
+              <span
+                aria-hidden="true"
+                class="text-cyan opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100"
+              >
+                →
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</section>

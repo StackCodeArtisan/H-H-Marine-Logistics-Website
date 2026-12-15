@@ -1,0 +1,222 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import Logo from "@/components/ui/Logo.astro";
+import MobileMenu from "@/components/vue/MobileMenu.vue";
+import { mainNav, quoteLink } from "@/data/navigation";
+import { company, contact, whatsappLink } from "@/data/site";
+import { pad2 } from "@/lib/utils";
+
+/**
+ * Sticky header.
+ * - Transparent over the dark page heroes; frosted white once scrolled.
+ * - Hides while scrolling down, returns when scrolling up (script below).
+ * - Desktop (xl+): utility bar, full navigation, Services dropdown.
+ * - Below xl: Vue mobile menu (hydrated only on those screen sizes).
+ */
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+
+<header
+  id="site-header"
+  data-scrolled="false"
+  data-hidden="false"
+  class="group/h fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-[transform,background-color,border-color,box-shadow] duration-500 ease-(--ease-tide) data-[hidden=true]:-translate-y-full data-[scrolled=true]:border-navy/8 data-[scrolled=true]:bg-white/90 data-[scrolled=true]:shadow-[0_10px_30px_-20px_rgb(7_27_51/0.45)] data-[scrolled=true]:backdrop-blur-xl"
+>
+  <!-- Utility bar (desktop) -->
+  <div class="hidden max-h-11 overflow-hidden transition-[max-height,opacity] duration-500 ease-(--ease-tide) group-data-[scrolled=true]/h:max-h-0 group-data-[scrolled=true]/h:opacity-0 lg:block">
+    <div class="container-site flex h-10 items-center justify-between border-b border-white/10 text-[0.8125rem] text-white/70">
+      <p>
+        <span class="font-serif text-[0.95rem] text-white/90 italic">{company.tagline}</span>
+        <span aria-hidden="true" class="mx-2 text-white/30">
+          ·
+        </span>
+        CAC RC {company.rcNumber} · {company.location}
+      </p>
+      <ul class="flex items-center gap-6">
+        <li>
+          <a href={contact.phoneHref} class="inline-flex items-center gap-2 transition-colors hover:text-white">
+            <Icon name="phone" class="size-3.5 text-cyan" strokeWidth={2} />
+            {contact.phoneDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${contact.email}`} class="inline-flex items-center gap-2 transition-colors hover:text-white">
+            <Icon name="mail" class="size-3.5 text-cyan" strokeWidth={2} />
+            {contact.email}
+          </a>
+        </li>
+        <li class="inline-flex items-center gap-2">
+          <Icon name="map-pin" class="size-3.5 text-cyan" strokeWidth={2} />
+          {contact.addressShort}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main bar -->
+  <div class="container-site flex h-[72px] items-center justify-between gap-6 transition-[height] duration-500 lg:h-[84px] group-data-[scrolled=true]/h:lg:h-[72px]">
+    <a href="/" aria-label="H.H. Marine & Logistics Ltd home page" class="relative shrink-0">
+      <!-- Compact lockup for phones: keeps the company name legible -->
+      <span class="flex items-center gap-2.5 sm:hidden" aria-hidden="true">
+        <span class="relative block h-8 w-16">
+          <img
+            src="/images/brand/logo-mark-white.svg"
+            alt=""
+            width="64"
+            height="32"
+            class="absolute inset-0 h-8 w-16 transition-opacity duration-500 group-data-[scrolled=true]/h:opacity-0"
+          />
+          <img
+            src="/images/brand/logo-mark.svg"
+            alt=""
+            width="64"
+            height="32"
+            class="absolute inset-0 h-8 w-16 opacity-0 transition-opacity duration-500 group-data-[scrolled=true]/h:opacity-100"
+          />
+        </span>
+        <span class="font-serif text-[1.02rem] leading-[1.08] text-white transition-colors duration-500 group-data-[scrolled=true]/h:text-navy">
+          H.H. Marine &amp;
+          <br />
+          Logistics Ltd
+        </span>
+      </span>
+      <!-- Full lockup -->
+      <span class="relative hidden sm:block">
+        <span class="block transition-opacity duration-500 group-data-[scrolled=true]/h:opacity-0">
+          <Logo tone="white" eager class="h-[38px]" />
+        </span>
+        <span
+          class="absolute inset-0 opacity-0 transition-opacity duration-500 group-data-[scrolled=true]/h:opacity-100"
+          aria-hidden="true"
+        >
+          <Logo tone="color" eager class="h-[38px]" />
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {mainNav.map((item) => {
+          const active = isActive(item.href);
+          const linkClass =
+            "group/link relative inline-flex h-10 items-center gap-1 px-3.5 text-[0.92rem] font-medium whitespace-nowrap transition-colors text-white/80 hover:text-white group-data-[scrolled=true]/h:text-ink/75 group-data-[scrolled=true]/h:hover:text-navy";
+          const underline = (
+            <span
+              aria-hidden="true"
+              class:list={[
+                "absolute inset-x-3.5 bottom-1 h-px origin-left bg-cyan transition-transform duration-500 ease-(--ease-tide)",
+                active ? "scale-x-100" : "scale-x-0 group-hover/link:scale-x-100",
+              ]}
+            />
+          );
+          if (!item.children)
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  class:list={[linkClass, active && "!text-white group-data-[scrolled=true]/h:!text-navy"]}
+                >
+                  {item.short ?? item.label}
+                  {underline}
+                </a>
+              </li>
+            );
+          return (
+            <li class="group/dd relative">
+              <a
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                class:list={[linkClass, active && "!text-white group-data-[scrolled=true]/h:!text-navy"]}
+              >
+                {item.label}
+                <Icon
+                  name="chevron-down"
+                  class="size-3.5 opacity-70 transition-transform duration-300 group-hover/dd:rotate-180 group-focus-within/dd:rotate-180"
+                  strokeWidth={2}
+                />
+                {underline}
+              </a>
+              <!-- Dropdown: opens on hover and on keyboard focus -->
+              <div class="invisible absolute top-full left-1/2 w-[23rem] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 ease-(--ease-tide) group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100">
+                <div class="overflow-hidden rounded-2xl border border-navy/8 bg-white shadow-[0_30px_60px_-24px_rgb(7_27_51/0.45)]">
+                  <ul class="p-2">
+                    {item.children.map((c, i) => (
+                      <li>
+                        <a
+                          href={c.href}
+                          class="group/item flex items-baseline gap-4 rounded-xl px-4 py-3 text-[0.92rem] text-ink transition-colors hover:bg-mist"
+                        >
+                          <span class="font-mono text-xs text-cyan-ink tabular-nums">{pad2(i + 1)}</span>
+                          <span class="font-medium group-hover/item:text-navy">{c.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={item.href}
+                    class="flex items-center justify-between border-t border-line bg-mist px-6 py-3.5 text-sm font-semibold text-navy hover:bg-line/60"
+                  >
+                    All services <Icon name="arrow-right" class="size-4 text-cyan-ink" strokeWidth={2} />
+                  </a>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={quoteLink.href}
+        class="group/q hidden h-11 items-center gap-2 rounded-full bg-white px-5 text-[0.92rem] font-semibold text-navy transition-colors hover:bg-cyan-soft sm:inline-flex group-data-[scrolled=true]/h:bg-navy group-data-[scrolled=true]/h:text-white group-data-[scrolled=true]/h:hover:bg-blue"
+      >
+        {quoteLink.label}
+        <Icon name="arrow-right" class="size-4 transition-transform group-hover/q:translate-x-1" strokeWidth={2} />
+      </a>
+      <MobileMenu
+        client:media="(max-width: 1279px)"
+        items={mainNav.map(({ href, label }) => ({ href, label }))}
+        quote={quoteLink}
+        current={path}
+        phone={{ display: contact.phoneDisplay, href: contact.phoneHref }}
+        email={contact.email}
+        whatsapp={whatsappLink()}
+        legal={`${company.name} · RC ${company.rcNumber}`}
+      />
+    </div>
+  </div>
+</header>
+
+<script>
+  // Scroll state: frosted background after 24px; hide on scroll down past 480px, show on scroll up.
+  const header = document.getElementById("site-header");
+  if (header) {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.dataset.scrolled = String(y > 24);
+      if (document.documentElement.dataset.menuOpen === "true" || y < 480) header.dataset.hidden = "false";
+      else if (y - lastY > 6) header.dataset.hidden = "true";
+      else if (lastY - y > 6) header.dataset.hidden = "false";
+      lastY = y;
+      ticking = false;
+    };
+    update();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    // Keyboard users tabbing into the header always see it.
+    header.addEventListener("focusin", () => (header.dataset.hidden = "false"));
+  }
+</script>

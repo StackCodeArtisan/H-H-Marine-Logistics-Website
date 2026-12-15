@@ -1,0 +1,20 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+
+/** Standard section header: eyebrow → serif heading → optional intro. */
+interface Props {
+  eyebrow: string;
+  id?: string;
+  intro?: string;
+  tone?: "dark" | "light";
+  class?: string;
+  /** Heading level (default h2) */
+  as?: "h2" | "h3";
+}
+const { eyebrow, id, intro, tone = "dark", class: className = "", as: Tag = "h2" } = Astro.props;
+---
+<div class={className} data-reveal>
+  <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+  <Tag id={id} class:list={["text-h2 mt-6", tone === "dark" ? "text-navy" : "text-white"]}><slot /></Tag>
+  {intro && <p class:list={["mt-6 max-w-2xl text-[1.0625rem] leading-relaxed", tone === "dark" ? "text-ink/75" : "text-on-dark"]}>{intro}</p>}
+</div>

@@ -1,0 +1,126 @@
+---
+import { Image } from "astro:assets";
+import PageHero from "@/components/layout/PageHero.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Text from "@/components/ui/Text.astro";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon.astro";
+import EnquiryForm from "@/components/vue/EnquiryForm.vue";
+import { images } from "@/data/images";
+import { company, contact, whatsappLink } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { isPlaceholder } from "@/lib/utils";
+
+const cards = [
+  { icon: "phone", label: "Call us", value: contact.phoneDisplay, href: contact.phoneHref, external: false },
+  { icon: "whatsapp", label: "WhatsApp", value: "Chat with our team", href: whatsappLink(), external: true },
+  { icon: "mail", label: "Email", value: contact.email, href: `mailto:${contact.email}`, external: false },
+] as const;
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Contact H.H. Marine & Logistics Ltd in GRA Apapa, Lagos by phone, email or WhatsApp, or visit our office."
+>
+  <PageHero
+    breadcrumb="Contact Us"
+    eyebrow="Contact"
+    intro="Reach us by phone, email or WhatsApp, or send a message below."
+    image="craneLoading"
+  >
+    Speak with our team in <em class="text-cyan-soft">Apapa, Lagos</em>.
+  </PageHero>
+
+  <!-- Contact methods -->
+  <section aria-label="Ways to contact us" class="relative z-10 -mt-10 sm:-mt-14">
+    <ul class="container-site grid gap-4 sm:grid-cols-3">
+      {cards.map((c, i) => (
+        <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <a
+            href={c.href}
+            {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            class="group flex h-full items-center gap-5 rounded-[1.25rem] bg-white p-6 shadow-[0_24px_50px_-30px_rgb(7_27_51/0.55)] ring-1 ring-navy/6 transition-shadow hover:shadow-[0_30px_60px_-28px_rgb(7_27_51/0.6)] sm:p-7"
+          >
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-cyan-soft transition-colors group-hover:bg-cyan group-hover:text-navy">
+              {c.icon === "whatsapp" ? <WhatsAppIcon class="size-5" /> : <Icon name={c.icon} class="size-5" />}
+            </span>
+            <span class="min-w-0">
+              <span class="block text-[0.6875rem] font-semibold tracking-[0.14em] text-slate uppercase">{c.label}</span>
+              <span class="mt-1 block font-medium break-words text-navy">{c.value}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section-y">
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-12">
+      <!-- Office -->
+      <div class="lg:col-span-5">
+        <div data-reveal>
+          <p class="text-eyebrow text-cyan-ink">Head office</p>
+          <h2 class="text-h2 mt-5 text-navy">{company.name}</h2>
+        </div>
+        <dl class="mt-8 space-y-6" data-reveal style="--reveal-delay:100ms">
+          <div class="flex gap-4">
+            <dt class="sr-only">Address</dt>
+            <Icon name="map-pin" class="mt-1 size-5 shrink-0 text-cyan-ink" />
+            <dd class="leading-relaxed text-ink/85">
+              {contact.addressLines.map((l) => (
+                <span class="block">{l}</span>
+              ))}
+            </dd>
+          </div>
+          {/* Business hours appear only once the client has supplied them */}
+          {!isPlaceholder(contact.businessHours) && (
+            <div class="flex gap-4">
+              <dt class="sr-only">Business hours</dt>
+              <Icon name="clock" class="mt-1 size-5 shrink-0 text-cyan-ink" />
+              <dd class="text-ink/85">
+                <Text text={contact.businessHours} />
+              </dd>
+            </div>
+          )}
+          <div class="flex gap-4">
+            <dt class="sr-only">Company registration</dt>
+            <Icon name="file-text" class="mt-1 size-5 shrink-0 text-cyan-ink" />
+            <dd class="text-ink/85">
+              CAC RC {company.rcNumber} · Formerly {company.formerName}
+            </dd>
+          </div>
+        </dl>
+        <!-- A map is added only once the client confirms the office address (see README). -->
+        <figure class="mt-10 overflow-hidden rounded-[1.25rem]" data-reveal>
+          <Image
+            quality={72}
+            src={images.portCranes.src}
+            alt={images.portCranes.alt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            class="aspect-[16/10] w-full object-cover"
+          />
+          <figcaption class="sr-only">Illustrative image</figcaption>
+        </figure>
+      </div>
+
+      <!-- Form -->
+      <div class="rounded-[1.5rem] bg-mist p-6 sm:p-10 lg:col-span-7" data-reveal style="--reveal-delay:120ms">
+        <h2 class="text-h3 text-navy">Send us a message</h2>
+        <p class="mt-2 mb-8 text-ink/70">
+          For a quotation, use our{" "}
+          <a href="/request-a-quote" class="font-medium text-navy underline decoration-cyan underline-offset-2">
+            quote request form
+          </a>
+          .
+        </p>
+        <EnquiryForm
+          client:visible
+          kind="contact"
+          phone={{ display: contact.phoneDisplay, href: contact.phoneHref }}
+          email={contact.email}
+          whatsapp={whatsappLink()}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
