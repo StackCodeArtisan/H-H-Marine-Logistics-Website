@@ -27,35 +27,6 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Pages are built as /about.html etc. Netlify serves them at /about automatically.
-# These send "/about/" (with a trailing slash) to the same page instead of a 404.
-# Listed explicitly: a wildcard rule (/:page/) makes Netlify loop on unknown URLs,
-# because it matches redirect paths with or without the trailing slash.
-[[redirects]]
-  from = "/about/"
-  to = "/about"
-  status = 301
-[[redirects]]
-  from = "/services/"
-  to = "/services"
-  status = 301
-[[redirects]]
-  from = "/operations/"
-  to = "/operations"
-  status = 301
-[[redirects]]
-  from = "/projects/"
-  to = "/projects"
-  status = 301
-[[redirects]]
-  from = "/request-a-quote/"
-  to = "/request-a-quote"
-  status = 301
-[[redirects]]
-  from = "/contact/"
-  to = "/contact"
-  status = 301
-[[redirects]]
-  from = "/privacy/"
-  to = "/privacy"
-  status = 301
+# Pages are built as /<page>/index.html (build.format = "directory"), so /about, /services,
+# /operations, /projects, /request-a-quote, /contact and /privacy resolve cleanly across
+# Netlify, Cloudflare Pages and other static hosts without extensionless 404 errors.

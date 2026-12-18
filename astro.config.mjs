@@ -11,7 +11,7 @@ export default defineConfig({
   site,
   output: "static",
   trailingSlash: "never",
-  build: { format: "file" },
+  build: { format: "directory" },
   integrations: [vue(), sitemap()],
   vite: { plugins: [tailwindcss()] },
   image: { responsiveStyles: true },
