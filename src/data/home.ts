@@ -14,12 +14,23 @@ export const hero = {
 export const intro = {
   eyebrow: "Who we are",
   statement:
-    "A growing Nigerian consultancy for the maritime, logistics and supply chain sector, built on experience from inside the port system.",
+    "A Nigerian marine, logistics and engineering consultancy built on hands-on industry and port experience.",
   body: [
-    "H.H. Marine & Logistics Ltd, formerly HH Nigeria Ltd, is a limited liability company registered with the Corporate Affairs Commission in October 2000.",
-    "We provide consultancy and other professional services to customers and stakeholders across the maritime industry, combining a strong commitment to service delivery with the expertise and wide network of our team.",
+    "H.H. Marine & Logistics Ltd, formerly HH Nigeria Ltd, is a limited liability company registered with the Corporate Affairs Commission in October 2000 (RC 393757).",
+    "We deliver marine and logistics services—including barge operations, stevedoring, shipping solutions and maritime consulting—alongside integrated marine, port, coastal and water engineering consultancy for public and private sector clients.",
   ],
 };
+
+export const leadershipOverview = {
+  eyebrow: "Leadership & Technical Expertise",
+  heading: "Experienced executive leadership paired with specialist engineering expertise.",
+  intro:
+    "Our company combines institutional port management leadership with accredited hydraulic, coastal and port engineering support.",
+  ceoSummary:
+    "Leads H.H. Marine & Logistics Ltd’s corporate strategy, maritime operations and stakeholder engagement, drawing on prior senior operational and policy roles at the Nigerian Ports Authority.",
+  associateSummary:
+    "Independent technical partner supporting port, coastal and water engineering mandates with over 19 years of port planning, civil and hydraulic engineering experience.",
+} as const;
 
 export const whyUs = {
   eyebrow: "Why HH Marine",
@@ -35,7 +46,7 @@ export const whyUs = {
     {
       icon: "landmark",
       title: "Insight from inside the port system",
-      text: "Our CEO spent his entire career with the Nigerian Ports Authority, and that institutional knowledge shapes our advisory work.",
+      text: "Chief Executive Officer Mr Ayodele Durowaiye brings senior operational and policy experience from the Nigerian Ports Authority to our work.",
     },
     {
       icon: "compass",
@@ -68,6 +79,6 @@ export const capabilities = {
 /** Startup positioning: no statistics, projects, testimonials or client logos — by design. */
 export const enquiry = {
   eyebrow: "Start a conversation",
-  heading: "Discuss your maritime, port or supply chain requirement.",
+  heading: "Discuss your maritime, logistics or engineering requirement.",
   text: "Tell us what you are working on and our team will respond to arrange a conversation.",
 };

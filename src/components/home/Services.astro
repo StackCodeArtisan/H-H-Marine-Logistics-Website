@@ -7,7 +7,20 @@ import { images } from "@/data/images";
 import { services } from "@/data/services";
 import { pad2 } from "@/lib/utils";
 
-/** Image-led service cards (DEME/Jan De Nul): 2 feature cards + 3 standard cards on desktop. */
+/**
+ * Image-led service cards: responsive data-driven bento grid on desktop/tablet
+ * and horizontal snap carousel on mobile, supporting any number of services.
+ */
+const count = services.length;
+const lgSpan = (i: number) => {
+  if (count === 1) return "lg:col-span-6";
+  if (count === 2 || count === 4) return "lg:col-span-3";
+  if (count % 3 === 2 && i < 2) return "lg:col-span-3";
+  if (count % 3 === 1 && i < 4) return "lg:col-span-3";
+  return "lg:col-span-2";
+};
+const isFeature = (i: number) => lgSpan(i) === "lg:col-span-3" || lgSpan(i) === "lg:col-span-6";
+const isOddLastOnMd = (i: number) => count % 2 === 1 && i === count - 1;
 ---
 
 <section aria-labelledby="services-heading" class="section-y bg-mist">
@@ -35,13 +48,14 @@ import { pad2 } from "@/lib/utils";
       aria-label="Services"
     >
       {services.map((s, i) => {
-        const feature = i < 2;
+        const feature = isFeature(i);
+        const oddLast = isOddLastOnMd(i);
         return (
           <li
             class:list={[
               "w-[84%] shrink-0 snap-start md:w-auto",
-              feature ? "lg:col-span-3" : "lg:col-span-2",
-              i === 4 && "md:col-span-2 lg:col-span-2",
+              lgSpan(i),
+              oddLast && "md:col-span-2",
             ]}
             data-reveal
             style={`--reveal-delay:${(i % 3) * 90}ms`}
@@ -54,7 +68,7 @@ import { pad2 } from "@/lib/utils";
                 class:list={[
                   "relative overflow-hidden",
                   feature ? "aspect-[16/9]" : "aspect-[16/10]",
-                  i === 4 && "md:aspect-[21/9] lg:aspect-[16/10]",
+                  oddLast && lgSpan(i) === "lg:col-span-2" && "md:aspect-[21/9] lg:aspect-[16/10]",
                 ]}
               >
                 <Image
@@ -78,8 +92,11 @@ import { pad2 } from "@/lib/utils";
                 </span>
               </div>
               <div class="flex flex-1 flex-col p-6 sm:p-7">
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
                   <span class="font-mono text-xs text-cyan-ink tabular-nums">{pad2(i + 1)}</span>
+                  <span class="text-[0.6875rem] font-semibold tracking-[0.12em] text-slate uppercase">
+                    · {s.category}
+                  </span>
                 </div>
                 <h3 class="text-h3 mt-3 text-navy">{s.title}</h3>
                 <p class="mt-3 flex-1 text-[0.975rem] leading-relaxed text-ink/75">{s.summary}</p>
@@ -98,7 +115,7 @@ import { pad2 } from "@/lib/utils";
       })}
     </ul>
     <p class="mt-3 flex items-center gap-2 text-xs text-slate md:hidden" aria-hidden="true">
-      Swipe to see all five services <span class="text-cyan-ink">→</span>
+      Swipe to explore all services <span class="text-cyan-ink">→</span>
     </p>
   </div>
 </section>

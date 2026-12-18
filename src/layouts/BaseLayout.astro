@@ -6,7 +6,7 @@ import Header from "@/components/layout/Header.astro";
 import MobileActionBar from "@/components/layout/MobileActionBar.astro";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat.astro";
 import { images } from "@/data/images";
-import { company, contact } from "@/data/site";
+import { company, contact, social } from "@/data/site";
 // Preloaded so the hero headline renders in its final fonts (prevents layout shift on font swap).
 import serifItalic from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2?url";
 import serif from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
@@ -20,7 +20,7 @@ interface Props {
 const { title, description = company.metaDescription, noindex = false } = Astro.props;
 const fullTitle = title
   ? `${title} | ${company.name}`
-  : `${company.name} | Maritime & Logistics Consultancy in Nigeria`;
+  : `${company.name} | Marine, Logistics & Engineering Consultancy in Nigeria`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/"), Astro.site);
 const ogImage = await getImage({ src: images.heroPort.src, width: 1200, height: 630, format: "jpg", fit: "cover" });
 
@@ -38,11 +38,12 @@ const jsonLd = {
   foundingDate: "2000-10",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "6A Hinderer Street, off Oduduwa Road, GRA Apapa",
+    streetAddress: contact.addressLines.slice(0, 2).join(", "),
     addressLocality: "Lagos",
     addressCountry: "NG",
   },
   areaServed: "NG",
+  ...(social.length ? { sameAs: social.map((s) => s.href) } : {}),
 };
 ---
 

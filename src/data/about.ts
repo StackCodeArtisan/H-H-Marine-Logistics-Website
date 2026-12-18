@@ -2,15 +2,15 @@
  * About Us content.
  * Facts: company profile (registration, former name, sector, leadership background).
  * Mission, vision, values and approach are DRAFTS proposed by Tesselix for client
- * approval (`pending`). No CEO name, photograph or personal profile is used.
+ * approval (`pending`).
  */
 export const overview = {
   eyebrow: "Company overview",
   statement:
-    "We work in the Nigerian maritime, logistics and supply chain space, providing consultancy and other professional services.",
+    "We deliver marine and logistics services alongside integrated marine, port, coastal and water engineering consultancy.",
   body: [
     "H.H. Marine & Logistics Ltd is a limited liability company registered with the Corporate Affairs Commission in October 2000 (RC 393757). The company was formerly known as HH Nigeria Ltd.",
-    "Our work draws on industry knowledge, professional expertise and a wide network of experienced practitioners. We support customers and stakeholders who need practical, informed advice on how Nigeria's ports, logistics and supply chains operate.",
+    "Our work brings together operational marine and logistics services—including barge operations, stevedoring, shipping solutions and maritime consulting—with integrated engineering consultancy backed by experienced practitioners and specialist technical associates.",
   ],
 };
 
@@ -29,17 +29,17 @@ export const history = [
   },
   {
     marker: "Today",
-    title: "A growing consultancy",
-    text: "Led by a Lead Consultant and CEO with a career in the Nigerian Ports Authority, working with a team of professionals across the maritime logistics ecosystem.",
+    title: "Marine, logistics & engineering consultancy",
+    text: "Led by Chief Executive Officer Mr Ayodele Durowaiye, working alongside experienced maritime professionals and specialist technical partners serving public institutions and private clients.",
   },
 ];
 
 export const missionVision = {
   pending: "Draft wording proposed by Tesselix — client to approve or replace",
   mission:
-    "To provide practical, informed consultancy and professional services that help organisations operate more efficiently across Nigeria's maritime, logistics and supply chain ecosystem.",
+    "To deliver reliable marine and logistics services alongside independent, international-standard engineering and maritime consultancy for public and private sector clients.",
   vision:
-    "To be a trusted Nigerian partner for maritime and logistics expertise, known for our understanding of the port system, our integrity and dependable delivery.",
+    "To be a trusted Nigerian partner for marine operations, maritime advisory and coastal and water engineering, known for technical competence, integrity and dependable delivery.",
 };
 
 export const values = {
@@ -53,6 +53,6 @@ export const values = {
 } as const;
 
 export const commitment = {
-  heading: "Committed to Nigeria's maritime and logistics sector",
-  text: "Efficient ports and supply chains matter to importers, exporters and the wider economy. Our aim is to contribute practical knowledge that helps the sector work better, one client and one assignment at a time.",
+  heading: "Committed to Nigeria's maritime, logistics and infrastructure sector",
+  text: "Efficient ports, waterways and water infrastructure matter to public institutions, businesses and the wider economy. Our aim is to deliver dependable marine operations and objective engineering and maritime advice, one assignment at a time.",
 };

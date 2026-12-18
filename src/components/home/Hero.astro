@@ -69,7 +69,10 @@ import { pad2 } from "@/lib/utils";
     aria-label="Our services"
     class="relative hidden animate-rise border-t border-white/12 bg-navy/35 backdrop-blur-md [animation-delay:450ms] xl:block"
   >
-    <ul class="container-site grid grid-cols-5">
+    <ul
+      class="container-site grid"
+      style={`grid-template-columns: repeat(${Math.max(services.length, 1)}, minmax(0, 1fr));`}
+    >
       {services.map((s, i) => (
         <li class="border-l border-white/10 first:border-l-0">
           <a

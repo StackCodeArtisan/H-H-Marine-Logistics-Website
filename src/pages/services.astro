@@ -24,8 +24,12 @@ import { isPlaceholder, pad2 } from "@/lib/utils";
     Marine &amp; logistics services and <em class="text-cyan-soft">engineering consultancy</em>.
   </PageHero>
 
-  <!-- Service index (Wilhelmsen-style category entry points) -->
-  <nav aria-label="Services on this page" class="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-xl">
+  <!-- Service index (Wilhelmsen-style category entry points; stays clear of fixed header) -->
+  <nav
+    id="services-subnav"
+    aria-label="Services on this page"
+    class="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-xl transition-[top] duration-500 ease-(--ease-tide)"
+  >
     <ul class="container-site flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {services.map((s, i) => (
         <li class="shrink-0">
@@ -45,7 +49,7 @@ import { isPlaceholder, pad2 } from "@/lib/utils";
     {services.map((s, i) => {
       const flip = i % 2 === 1;
       return (
-        <section id={s.slug} aria-labelledby={`${s.slug}-heading`} class="scroll-mt-24">
+        <section id={s.slug} aria-labelledby={`${s.slug}-heading`} class="scroll-mt-40">
           <div class="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <figure class:list={["relative lg:col-span-6", flip && "lg:order-2 lg:col-start-7"]} data-reveal>
               <div class="aspect-[4/3] overflow-hidden rounded-[1.25rem] lg:aspect-[5/4]">
@@ -156,4 +160,22 @@ import { isPlaceholder, pad2 } from "@/lib/utils";
   </section>
 
   <EnquiryCTA />
+
+  <script>
+    // Keep the sticky service sub-navigation directly beneath the fixed site header whenever the header is visible.
+    const header = document.getElementById("site-header");
+    const subnav = document.getElementById("services-subnav");
+    if (header && subnav) {
+      const syncOffset = () => {
+        const visible = header.dataset.scrolled === "true" && header.dataset.hidden !== "true";
+        subnav.style.top = visible ? `${header.offsetHeight}px` : "0px";
+      };
+      syncOffset();
+      new MutationObserver(syncOffset).observe(header, {
+        attributes: true,
+        attributeFilter: ["data-scrolled", "data-hidden"],
+      });
+      window.addEventListener("resize", syncOffset, { passive: true });
+    }
+  </script>
 </BaseLayout>
