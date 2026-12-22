@@ -28,11 +28,11 @@ export const services: Service[] = [
     slug: "stevedoring-services",
     category: "Marine & Logistics Services",
     title: "Stevedoring Services",
-    shortTitle: "Stevedoring",
+    shortTitle: "Stevedoring Services",
     icon: "container",
     image: "craneLoading",
     summary:
-      "Professional onshore and offshore stevedoring, including loading, unloading and cargo handling at ports and offshore platforms.",
+      "Professional onshore and offshore Stevedoring Services, including loading, unloading and cargo handling at ports and offshore platforms.",
     description:
       "We offer professional stevedoring services both onshore and offshore, including the loading, unloading and handling of cargo at ports and offshore platforms. Through efficient cargo handling, proper coordination and strict adherence to operational safety standards, we support faster vessel turnaround and seamless port and offshore operations.",
     capabilities: [
@@ -50,13 +50,13 @@ export const services: Service[] = [
     icon: "anchor",
     image: "portSunset",
     summary:
-      "Comprehensive shipping solutions designed to facilitate service efficiency and quick vessel turnaround.",
+      "Comprehensive shipping solutions designed to facilitate service efficiency and customer satisfaction.",
     description:
-      "We deliver comprehensive shipping solutions designed to facilitate service efficiency and quick vessel turnaround.",
+      "We deliver comprehensive shipping solutions designed to facilitate service efficiency and customer satisfaction.",
     capabilities: [
       "Comprehensive shipping solutions",
       "Service efficiency across port calls and cargo operations",
-      "Support for quick vessel turnaround",
+      "Focus on customer satisfaction",
     ],
   },
   {

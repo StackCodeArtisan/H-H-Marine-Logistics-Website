@@ -16,7 +16,7 @@ export const technicalAssociate: AssociateProfile = {
   intro:
     "Alongside our corporate advisory team, H.H. Marine & Logistics Ltd collaborates with independent technical specialists who bring accredited engineering depth to port, coastal and water assignments.",
   distinctionNote:
-    "The credentials and engineering background set out below reflect Engr. Onuh Onuh's individual professional practice as an independent Hydraulic Engineer and technical partner supporting H.H. Marine & Logistics Ltd's projects, distinct from the company's corporate project portfolio.",
+    "As a technical partner to H.H. Marine & Logistics Ltd, Engr. Onuh brings decades of experience in hydraulic and water engineering, including work with the Nigerian Ports Authority on important projects that have supported efficient vessel berthing and port operations.",
   name: "Engr. Onuh Onuh",
   designation: "Hydraulic Engineer",
   professionalIntroduction: [
@@ -35,24 +35,8 @@ export const technicalAssociate: AssociateProfile = {
       "Technical proposal preparation and project delivery for public and private clients",
     ],
   },
-  academicQualifications: [
-    {
-      degree: "Master of Science (MSc) in Water Science and Engineering",
-      specialization: "Specialisation in Hydraulic Engineering — Coastal Engineering and Port Development",
-      institution: "UNESCO-IHE, Delft, The Netherlands",
-      year: "2007",
-    },
-    {
-      degree: "Post Graduate Diploma (PGD) in Civil Engineering",
-      institution: "Federal University of Technology, Akure, Nigeria",
-      year: "2004",
-    },
-    {
-      degree: "Master of Science (MSc) in Transport Studies",
-      institution: "Olabisi Onabanjo University (formerly Ogun State University), Ago-Iwoye, Nigeria",
-      year: "2000",
-    },
-  ],
+  academicQualifications:
+    "He is an alumnus of the renowned UNESCO-IHE, Delft, specialising in Coastal Engineering and Port Development.",
   registrationsMemberships: [
     {
       credential: "Registered Engineer",

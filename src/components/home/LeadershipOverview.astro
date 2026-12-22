@@ -7,7 +7,7 @@ import { leadershipOverview as copy } from "@/data/home";
 import { ceoProfile as ceo } from "@/data/leadership";
 
 /**
- * Concise homepage introduction to executive leadership (Mr Ayodele Durowaiye, CEO)
+ * Concise homepage introduction to executive leadership (Ayodele DUROWAIYE, CEO)
  * and specialist technical partnership (Engr. Onuh Onuh, Hydraulic Engineer).
  * Links directly to the full profiles on /about.
  */
@@ -62,13 +62,9 @@ import { ceoProfile as ceo } from "@/data/leadership";
             {copy.ceoSummary}
           </p>
 
-          <ul class="mt-6 flex flex-wrap gap-2.5 text-xs text-white/80">
-            {ceo.academicQualifications.map((q) => (
-              <li class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5">
-                {q.degree}{q.specialization ? ` (${q.specialization.replace("Specialisation in ", "")})` : ""}
-              </li>
-            ))}
-          </ul>
+          <p class="mt-6 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm leading-relaxed text-white/85">
+            {ceo.academicQualifications}
+          </p>
         </div>
 
         <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/12 pt-6">
@@ -108,8 +104,8 @@ import { ceoProfile as ceo } from "@/data/leadership";
 
           <dl class="mt-6 space-y-2.5 border-t border-line pt-5 text-sm">
             <div class="flex items-baseline justify-between gap-4">
-              <dt class="text-slate">Specialisation</dt>
-              <dd class="text-right font-medium text-navy">MSc Hydraulic Engineering (UNESCO-IHE)</dd>
+              <dt class="text-slate">Education</dt>
+              <dd class="text-right font-medium text-navy">UNESCO-IHE, Delft (Coastal &amp; Port Development)</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4">
               <dt class="text-slate">Registration</dt>

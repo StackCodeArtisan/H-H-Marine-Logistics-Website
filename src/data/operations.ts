@@ -5,7 +5,7 @@
  */
 export const operationsIntro = {
   statement: "Integrated marine operations and technical engineering consultancy across ports, waterways and infrastructure.",
-  text: "We combine practical marine and logistics execution—spanning barge operations, onshore/offshore stevedoring and shipping solutions—with independent marine, port, coastal and water engineering consultancy from feasibility through construction supervision.",
+  text: "We combine practical marine and logistics execution—spanning barge operations, onshore/offshore stevedoring services and shipping solutions—with independent marine, port, coastal and water engineering consultancy from feasibility through construction supervision.",
 };
 
 /** Client sectors and stakeholders we support across the maritime & infrastructure value chain. */

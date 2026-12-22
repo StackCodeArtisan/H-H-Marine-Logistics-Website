@@ -4,8 +4,6 @@
  */
 
 export const hero = {
-  eyebrow: "Strategy & Execution",
-  location: "Apapa, Lagos",
   headline: { lead: "Driving efficiency across the", accent: "maritime & logistics", tail: "ecosystem." },
   primaryCta: { label: "Explore Our Services", href: "/services" },
   secondaryCta: { label: "Discuss a Project", href: "/request-a-quote" },
@@ -14,10 +12,10 @@ export const hero = {
 export const intro = {
   eyebrow: "Who we are",
   statement:
-    "A Nigerian marine, logistics and engineering consultancy built on hands-on industry and port experience.",
+    "A Nigerian marine, logistics and engineering consultancy firm built on hands-on industry and port experience.",
   body: [
     "H.H. Marine & Logistics Ltd, formerly HH Nigeria Ltd, is a limited liability company registered with the Corporate Affairs Commission in October 2000 (RC 393757).",
-    "We deliver marine and logistics services—including barge operations, stevedoring, shipping solutions and maritime consulting—alongside integrated marine, port, coastal and water engineering consultancy for public and private sector clients.",
+    "We deliver marine and logistics services—including barge operations, stevedoring services, shipping solutions alongside integrated marine, port, coastal and water engineering consultancy for public and private sector clients.",
   ],
 };
 
@@ -46,7 +44,7 @@ export const whyUs = {
     {
       icon: "landmark",
       title: "Insight from inside the port system",
-      text: "Chief Executive Officer Mr Ayodele Durowaiye brings senior operational and policy experience from the Nigerian Ports Authority to our work.",
+      text: "Chief Executive Officer Ayodele DUROWAIYE brings senior operational and policy experience from the Nigerian Ports Authority to our work.",
     },
     {
       icon: "compass",
@@ -67,7 +65,7 @@ export const capabilities = {
   intro:
     "Our teams support clients from inland and coastal cargo movement through to feasibility studies, hydraulic and coastal engineering design, and construction supervision.",
   items: [
-    { icon: "ship", title: "Barge & stevedoring operations" },
+    { icon: "ship", title: "Barge & Stevedoring Services" },
     { icon: "anchor", title: "Shipping & maritime consulting" },
     { icon: "landmark", title: "Coastal & port development" },
     { icon: "compass", title: "Water resources management" },
@@ -79,6 +77,6 @@ export const capabilities = {
 /** Startup positioning: no statistics, projects, testimonials or client logos — by design. */
 export const enquiry = {
   eyebrow: "Start a conversation",
-  heading: "Discuss your maritime, logistics or engineering requirement.",
+  heading: "Discuss your maritime, logistics or engineering requirements.",
   text: "Tell us what you are working on and our team will respond to arrange a conversation.",
 };

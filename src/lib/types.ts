@@ -55,12 +55,7 @@ export type AssociateProfile = {
     summary: string[];
     focusAreas: string[];
   };
-  academicQualifications: {
-    degree: string;
-    specialization?: string;
-    institution: string;
-    year: string;
-  }[];
+  academicQualifications: string;
   registrationsMemberships: {
     credential: string;
     body: string;
@@ -79,19 +74,7 @@ export type LeadershipProfile = Pending & {
   linkedinUrl: string;
   portrait?: ImageKey;
   executiveOverview: string[];
-  npaBackgroundNote: string;
-  historicalRoles: {
-    title: string;
-    organisation: string;
-    period?: string;
-    description: string;
-  }[];
-  focusAreas: string[];
-  academicQualifications: {
-    degree: string;
-    specialization?: string;
-    institution?: string;
-  }[];
+  academicQualifications: string;
   leadershipFocus: {
     title: string;
     text: string;

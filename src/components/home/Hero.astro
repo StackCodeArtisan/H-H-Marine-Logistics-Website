@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
-import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { hero } from "@/data/home";
 import { images } from "@/data/images";
 import { services } from "@/data/services";
@@ -41,13 +40,9 @@ import { pad2 } from "@/lib/utils";
   ></div>
   <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.12] mix-blend-screen"></div>
 
-  <div class="container-site pt-32 pb-12 sm:pt-40 lg:pt-48 lg:pb-16">
+  <div class="container-site pt-24 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-24">
     <div class="max-w-[52rem]">
-      <Eyebrow tone="light" animate class="animate-rise [animation-delay:60ms]">
-        {hero.eyebrow}
-        <span class="hidden sm:inline"> · {hero.location}</span>
-      </Eyebrow>
-      <h1 id="hero-heading" class="text-display mt-6 animate-lift text-white sm:mt-7">
+      <h1 id="hero-heading" class="text-display animate-lift text-white">
         {hero.headline.lead} <em class="text-cyan-soft">{hero.headline.accent}</em> {hero.headline.tail}
       </h1>
       <p class="text-lead mt-6 max-w-[40rem] animate-lift text-white/80 sm:mt-8">

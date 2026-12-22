@@ -10,7 +10,7 @@ export const overview = {
     "We deliver marine and logistics services alongside integrated marine, port, coastal and water engineering consultancy.",
   body: [
     "H.H. Marine & Logistics Ltd is a limited liability company registered with the Corporate Affairs Commission in October 2000 (RC 393757). The company was formerly known as HH Nigeria Ltd.",
-    "Our work brings together operational marine and logistics services—including barge operations, stevedoring, shipping solutions and maritime consulting—with integrated engineering consultancy backed by experienced practitioners and specialist technical associates.",
+    "Our work brings together operational marine and logistics services—including barge operations, stevedoring services, shipping solutions and maritime consulting—with integrated engineering consultancy backed by experienced practitioners and specialist technical associates.",
   ],
 };
 
@@ -30,7 +30,7 @@ export const history = [
   {
     marker: "Today",
     title: "Marine, logistics & engineering consultancy",
-    text: "Led by Chief Executive Officer Mr Ayodele Durowaiye, working alongside experienced maritime professionals and specialist technical partners serving public institutions and private clients.",
+    text: "Led by Chief Executive Officer, working alongside experienced maritime professionals and specialist technical partners serving public institutions and private clients.",
   },
 ];
 

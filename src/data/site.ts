@@ -20,7 +20,7 @@ export const company = {
     "H.H. Marine & Logistics Ltd provides marine and logistics operations alongside integrated marine, port, coastal and water engineering consultancy for public and private sector clients.",
   /** Default meta description. */
   metaDescription:
-    "Marine operations, shipping, stevedoring, maritime consulting and engineering & technical consultancy in Lagos, Nigeria. H.H. Marine & Logistics Ltd has been registered with the CAC since October 2000.",
+    "Marine operations, shipping, stevedoring services, maritime consulting and engineering & technical consultancy in Lagos, Nigeria. H.H. Marine & Logistics Ltd has been registered with the CAC since October 2000.",
 } as const;
 
 export const contact = {

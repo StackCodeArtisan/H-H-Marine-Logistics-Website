@@ -89,20 +89,9 @@ import { pad2 } from "@/lib/utils";
               <h4 id="assoc-edu-heading" class="text-eyebrow text-cyan-ink">Academic Qualifications</h4>
               <span class="font-mono text-xs text-slate tabular-nums">03</span>
             </div>
-            <ol class="mt-6 divide-y divide-line">
-              {profile.academicQualifications.map((q) => (
-                <li class="py-5 first:pt-0 last:pb-0">
-                  <div class="flex items-baseline justify-between gap-4">
-                    <h5 class="font-serif text-[1.2rem] leading-snug text-navy">{q.degree}</h5>
-                    <span class="shrink-0 font-mono text-xs font-medium text-cyan-ink tabular-nums">{q.year}</span>
-                  </div>
-                  {q.specialization && (
-                    <p class="mt-1.5 text-sm font-medium text-ink/85">{q.specialization}</p>
-                  )}
-                  <p class="mt-1 text-sm text-slate">{q.institution}</p>
-                </li>
-              ))}
-            </ol>
+            <p class="mt-6 rounded-xl border border-line bg-white p-6 font-serif text-[1.25rem] leading-relaxed text-navy">
+              {profile.academicQualifications}
+            </p>
           </section>
 
           <section aria-labelledby="assoc-reg-heading" class="p-7 sm:p-10 lg:p-12">
