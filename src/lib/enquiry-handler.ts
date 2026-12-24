@@ -11,8 +11,8 @@
  * visitor to call, email or WhatsApp instead — it never reports a false success.
  * Credentials are read from server-side environment variables only.
  */
-import { services } from "../data/services";
-import { enquirySchema, fieldErrors, MIN_FILL_SECONDS, type Enquiry } from "./enquiry-schema";
+import { services } from "../data/services.js";
+import { enquirySchema, fieldErrors, MIN_FILL_SECONDS, type Enquiry } from "./enquiry-schema.js";
 
 export interface EnquiryEnv {
   RESEND_API_KEY?: string;

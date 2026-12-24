@@ -5,6 +5,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { PassThrough } from "node:stream";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { onRequestPost } from "../functions/api/enquiry";
 import netlifyHandler from "../netlify/functions/enquiry.mts";
 import vercelHandler from "../api/enquiry";
@@ -122,20 +124,51 @@ test("HTML in the message is escaped in the email", async () => {
   assert.match(calls[0].body, /&lt;script&gt;/);
 });
 
+async function invokeVercel(method: string, body?: unknown) {
+  const reqStream = new PassThrough() as unknown as IncomingMessage & { body?: unknown; push: (c: unknown) => void };
+  reqStream.method = method;
+  reqStream.headers = { "content-type": "application/json", host: "www.hhmarinelogistics.com.ng" };
+  if (body !== undefined) {
+    reqStream.push(JSON.stringify(body));
+  }
+  reqStream.push(null);
+
+  const responseHeaders: Record<string, string> = {};
+  let statusCode = 200;
+  let responseBody = "";
+  const res = {
+    set statusCode(code: number) {
+      statusCode = code;
+    },
+    get statusCode() {
+      return statusCode;
+    },
+    setHeader(k: string, v: string) {
+      responseHeaders[k.toLowerCase()] = String(v);
+    },
+    end(chunk?: string | Buffer) {
+      if (chunk) responseBody += chunk.toString();
+    },
+  } as unknown as ServerResponse;
+
+  await vercelHandler(reqStream, res);
+  return { status: statusCode, headers: responseHeaders, json: () => JSON.parse(responseBody) };
+}
+
 test("Vercel adapter reads server env vars, includes location, and enforces method/config checks", async () => {
   const calls = mockFetch(() => new Response("{}"));
   Object.assign(process.env, env);
   try {
-    const res = await vercelHandler.fetch(req({ ...valid, location: "Apapa Port, Lagos" }));
+    const res = await invokeVercel("POST", { ...valid, location: "Apapa Port, Lagos" });
     assert.equal(res.status, 200);
     const mail = JSON.parse(calls[0].body);
     assert.ok(mail.html.includes("Project location"));
     assert.ok(mail.html.includes("Apapa Port, Lagos"));
-    assert.equal((await vercelHandler.fetch(new Request("https://x/api/enquiry"))).status, 405);
+    assert.equal((await invokeVercel("GET")).status, 405);
   } finally {
     for (const k of Object.keys(env)) delete process.env[k];
   }
-  const unconfigured = await vercelHandler.fetch(req(valid));
+  const unconfigured = await invokeVercel("POST", valid);
   assert.equal(unconfigured.status, 503);
 });
 
