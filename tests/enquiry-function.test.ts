@@ -91,6 +91,14 @@ test("invalid fields are rejected with field errors", async () => {
 test("quote without a service is rejected", async () => {
   const res = await onRequestPost({ request: req({ ...valid, service: "" }), env });
   assert.equal(res.status, 400);
+
+  const emptyQuote = await onRequestPost({
+    request: req({ kind: "quote", fullName: "", email: "", service: "", subject: "", message: "", consent: false, startedAt: Date.now() - 10_000 }),
+    env,
+  });
+  assert.equal(emptyQuote.status, 400);
+  const emptyErrors = (await emptyQuote.json()).errors;
+  assert.ok(emptyErrors.fullName && emptyErrors.email && emptyErrors.service && emptyErrors.subject && emptyErrors.message && emptyErrors.consent);
 });
 
 test("honeypot submissions are silently dropped", async () => {
