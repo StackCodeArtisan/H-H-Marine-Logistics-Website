@@ -65,30 +65,56 @@ export function notificationSubject(e: Enquiry) {
 
 function notificationHtml(e: Enquiry) {
   const rows: [string, string | undefined][] = [
-    ["Type", e.kind === "quote" ? "Quote request" : "Contact message"],
-    ["Name", e.fullName],
+    ["Type", e.kind === "quote" ? "Request for Quotation" : "Website Enquiry"],
+    ["Full name", e.fullName],
     ["Company", e.company],
     ["Email", e.email],
     ["Phone", e.phone],
-    ["Service", serviceLabel(e.service)],
+    ["Service required", serviceLabel(e.service)],
+    ["Project location", e.location],
     ["Subject", e.subject],
   ];
-  return `<h2 style="font-family:Georgia,serif;color:#071B33">${e.kind === "quote" ? "New request for quotation" : "New website enquiry"}</h2>
-<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
+  const heading = e.kind === "quote" ? "New Request for Quotation" : "New Website Enquiry";
+  const bodyLabel = e.kind === "quote" ? "Project Details / Message" : "Message";
+  const tableRows = rows
     .filter(([, v]) => v)
-    .map(([k, v]) => `<tr><td style="color:#667085">${k}</td><td style="color:#152536"><strong>${escape(v!)}</strong></td></tr>`)
-    .join("")}</table>
-<h3 style="font-family:Arial,sans-serif;font-size:14px;color:#667085;margin-top:20px">${e.kind === "quote" ? "Project / enquiry details" : "Message"}</h3>
-<p style="font-family:Arial,sans-serif;font-size:14px;color:#152536;white-space:pre-wrap">${escape(e.message)}</p>
-<p style="font-family:Arial,sans-serif;font-size:12px;color:#667085">Reply to this email to respond directly to the sender.</p>`;
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:8px 12px;border-bottom:1px solid #E4EAF1;color:#526173;width:160px;vertical-align:top;">${k}</td><td style="padding:8px 12px;border-bottom:1px solid #E4EAF1;color:#071B33;font-weight:600;">${escape(v!)}</td></tr>`,
+    )
+    .join("");
+
+  return `<div style="background:#F4F7FA;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;color:#152536;">
+  <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #DDE5EE;border-radius:12px;overflow:hidden;">
+    <div style="background:#071B33;padding:22px 24px;">
+      <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#20C4D8;font-weight:700;">H.H. Marine &amp; Logistics Ltd</p>
+      <h1 style="margin:6px 0 0;font-family:Georgia,serif;font-size:22px;font-weight:600;color:#FFFFFF;">${heading}</h1>
+    </div>
+    <div style="padding:24px;">
+      <table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;font-size:14px;">${tableRows}</table>
+      <h2 style="margin:22px 0 8px;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#526173;">${bodyLabel}</h2>
+      <div style="background:#F8FAFC;border:1px solid #E4EAF1;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.6;color:#152536;white-space:pre-wrap;">${escape(e.message)}</div>
+      <p style="margin:18px 0 0;font-size:12px;color:#526173;">Reply directly to this email to respond to <strong>${escape(e.fullName)}</strong> (${escape(e.email)}).</p>
+    </div>
+  </div>
+</div>`;
 }
 
 function confirmationHtml(e: Enquiry) {
-  return `<p style="font-family:Arial,sans-serif;font-size:15px;color:#152536">Dear ${escape(e.fullName)},</p>
-<p style="font-family:Arial,sans-serif;font-size:15px;color:#152536">Thank you for contacting H.H. Marine &amp; Logistics Ltd. We have received your ${
-    e.kind === "quote" ? "quote request" : "message"
-  } (“${escape(e.subject)}”) and a member of our team will respond as soon as possible.</p>
-<p style="font-family:Arial,sans-serif;font-size:15px;color:#152536">Kind regards,<br/>H.H. Marine &amp; Logistics Ltd<br/><em>Strategy &amp; Execution</em></p>`;
+  return `<div style="background:#F4F7FA;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;color:#152536;">
+  <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #DDE5EE;border-radius:12px;overflow:hidden;">
+    <div style="background:#071B33;padding:20px 24px;">
+      <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#20C4D8;font-weight:700;">H.H. Marine &amp; Logistics Ltd</p>
+    </div>
+    <div style="padding:24px;font-size:15px;line-height:1.6;">
+      <p style="margin:0 0 14px;">Dear ${escape(e.fullName)},</p>
+      <p style="margin:0 0 14px;">Thank you for contacting H.H. Marine &amp; Logistics Ltd. Your ${
+        e.kind === "quote" ? "quote request" : "enquiry"
+      } (<strong>“${escape(e.subject)}”</strong>) has been received successfully. Our team will review your details and respond shortly.</p>
+      <p style="margin:20px 0 0;color:#071B33;">Kind regards,<br/><strong>H.H. Marine &amp; Logistics Ltd</strong><br/><span style="color:#526173;font-size:13px;">Strategy &amp; Execution</span></p>
+    </div>
+  </div>
+</div>`;
 }
 
 export async function handleEnquiry(request: Request, env: EnquiryEnv): Promise<Response> {
@@ -113,7 +139,12 @@ export async function handleEnquiry(request: Request, env: EnquiryEnv): Promise<
   }
 
   if (env.TURNSTILE_SECRET_KEY) {
-    const ok = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, enquiry.turnstileToken, request.headers.get("CF-Connecting-IP"));
+    const clientIp =
+      request.headers.get("CF-Connecting-IP") ??
+      request.headers.get("x-real-ip") ??
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      null;
+    const ok = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, enquiry.turnstileToken, clientIp);
     if (!ok) return json({ ok: false, code: "spam_check_failed" }, 400);
   }
 

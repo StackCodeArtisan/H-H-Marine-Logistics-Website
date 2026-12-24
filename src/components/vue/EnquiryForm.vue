@@ -26,6 +26,7 @@ const form = reactive({
   email: "",
   phone: "",
   service: "",
+  location: "",
   subject: "",
   message: "",
   consent: false,
@@ -43,6 +44,7 @@ const payload = () => ({
   kind: props.kind,
   ...form,
   service: props.kind === "quote" ? form.service : "",
+  location: props.kind === "quote" ? form.location : "",
   startedAt: startedAt.value,
   turnstileToken: turnstileToken.value,
 });
@@ -60,6 +62,7 @@ function blur(field: string) {
 }
 
 async function submit() {
+  if (status.value === "sending") return;
   Object.keys(form).forEach((k) => (touched[k] = true));
   if (!validate()) {
     await nextTick();
@@ -116,8 +119,11 @@ const errorCls = "mt-1.5 text-sm text-red-700";
     <span class="flex size-14 items-center justify-center rounded-full bg-cyan/15 text-cyan-ink">
       <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
     </span>
-    <h2 class="text-h3 mt-6 text-navy">Thank you. Your {{ kind === "quote" ? "quote request" : "message" }} has been sent.</h2>
-    <p class="mt-3 leading-relaxed text-ink/75">
+    <h2 class="text-h3 mt-6 text-navy">{{ kind === "quote" ? "Quote request received" : "Thank you. Your message has been sent." }}</h2>
+    <p v-if="kind === 'quote'" class="mt-3 leading-relaxed text-ink/75">
+      Thank you for contacting H.H. Marine &amp; Logistics Ltd. Your quote request has been received successfully. Our team will review your enquiry and get back to you shortly.
+    </p>
+    <p v-else class="mt-3 leading-relaxed text-ink/75">
       A confirmation has been emailed to <strong class="text-navy">{{ form.email }}</strong>. Our team will respond as soon as possible.
     </p>
   </div>
@@ -186,6 +192,14 @@ const errorCls = "mt-1.5 text-sm text-red-700";
         <svg class="pointer-events-none absolute top-1/2 right-4 mt-1 size-4 -translate-y-1/2 text-slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </div>
       <p v-if="errors.service" :id="`${uid}-service-e`" :class="errorCls">{{ errors.service }}</p>
+    </div>
+
+    <div v-if="kind === 'quote'" class="sm:col-span-2">
+      <label :for="`${uid}-location`" :class="label">Project location <span class="font-normal text-slate">(optional)</span></label>
+      <input :id="`${uid}-location`" v-model="form.location" :class="input" type="text" name="location"
+        placeholder="e.g. Apapa, Lagos or offshore port location"
+        :aria-invalid="!!errors.location" :aria-describedby="errors.location ? `${uid}-location-e` : undefined" @blur="blur('location')" />
+      <p v-if="errors.location" :id="`${uid}-location-e`" :class="errorCls">{{ errors.location }}</p>
     </div>
 
     <div class="sm:col-span-2">

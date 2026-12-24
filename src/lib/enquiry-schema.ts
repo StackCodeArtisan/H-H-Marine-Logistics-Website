@@ -19,6 +19,7 @@ export const enquirySchema = z
       .regex(/^$|^[+()\d][\d\s()+-]{6,}$/, "Please enter a valid phone number.")
       .optional(),
     service: optionalText(80),
+    location: optionalText(160),
     subject: z.string().trim().min(3, "Please add a short subject.").max(200, "Subject is too long."),
     message: z
       .string()

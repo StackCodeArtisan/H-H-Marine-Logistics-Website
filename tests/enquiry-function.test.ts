@@ -7,6 +7,7 @@ import { test } from "node:test";
 
 import { onRequestPost } from "../functions/api/enquiry";
 import netlifyHandler from "../netlify/functions/enquiry.mts";
+import vercelHandler from "../api/enquiry";
 
 const valid = {
   kind: "quote",
@@ -119,4 +120,33 @@ test("HTML in the message is escaped in the email", async () => {
   await onRequestPost({ request: req({ ...valid, message: "<script>alert(1)</script> please review our process" }), env });
   assert.doesNotMatch(calls[0].body, /<script>/);
   assert.match(calls[0].body, /&lt;script&gt;/);
+});
+
+test("Vercel adapter reads server env vars, includes location, and enforces method/config checks", async () => {
+  const calls = mockFetch(() => new Response("{}"));
+  Object.assign(process.env, env);
+  try {
+    const res = await vercelHandler.fetch(req({ ...valid, location: "Apapa Port, Lagos" }));
+    assert.equal(res.status, 200);
+    const mail = JSON.parse(calls[0].body);
+    assert.ok(mail.html.includes("Project location"));
+    assert.ok(mail.html.includes("Apapa Port, Lagos"));
+    assert.equal((await vercelHandler.fetch(new Request("https://x/api/enquiry"))).status, 405);
+  } finally {
+    for (const k of Object.keys(env)) delete process.env[k];
+  }
+  const unconfigured = await vercelHandler.fetch(req(valid));
+  assert.equal(unconfigured.status, 503);
+});
+
+test("invalid phone number and XSS in location are rejected/escaped", async () => {
+  const calls = mockFetch(() => new Response("{}"));
+  const badPhone = await onRequestPost({ request: req({ ...valid, phone: "not-a-phone" }), env });
+  assert.equal(badPhone.status, 400);
+  const badData = await badPhone.json();
+  assert.ok(badData.errors.phone);
+
+  await onRequestPost({ request: req({ ...valid, location: "<img src=x onerror=alert(1)>" }), env });
+  assert.doesNotMatch(calls[0].body, /<img/);
+  assert.match(calls[0].body, /&lt;img src=x onerror=alert\(1\)&gt;/);
 });
