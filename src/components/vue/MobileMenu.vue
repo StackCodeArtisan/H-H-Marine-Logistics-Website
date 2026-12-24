@@ -11,7 +11,7 @@ const props = defineProps<{
   items: { href: string; label: string }[];
   quote: { href: string; label: string };
   current: string;
-  phone: { display: string; href: string };
+  phones: readonly { display: string; href: string }[];
   email: string;
   whatsapp: string;
   legal: string;
@@ -147,8 +147,8 @@ onBeforeUnmount(() => {
 
         <div class="relative container-site grid gap-6 border-t border-white/10 pt-7 pb-10 sm:grid-cols-2">
           <div class="space-y-3 text-sm text-on-dark">
-            <a :href="phone.href" class="flex items-center gap-3 hover:text-white">
-              <Phone class="size-4 text-cyan" aria-hidden="true" /> {{ phone.display }}
+            <a v-for="p in phones" :key="p.href" :href="p.href" class="flex items-center gap-3 hover:text-white">
+              <Phone class="size-4 text-cyan" aria-hidden="true" /> {{ p.display }}
             </a>
             <a :href="`mailto:${email}`" class="flex items-center gap-3 break-all hover:text-white">
               <Mail class="size-4 text-cyan" aria-hidden="true" /> {{ email }}

@@ -23,7 +23,7 @@ const steps = [
       <div class="rounded-[1.5rem] bg-white p-6 ring-1 ring-navy/6 sm:p-10 lg:col-span-8" data-reveal>
         <h2 class="text-h3 text-navy">Quote request</h2>
         <p class="mt-2 mb-8 text-ink/70">The more detail you share, the more useful our first response will be.</p>
-        <EnquiryForm client:visible kind="quote" services={services.map(({ slug, title }) => ({ slug, title }))} phone={{ display: contact.phoneDisplay, href: contact.phoneHref }} email={contact.email} whatsapp={whatsappLink()} />
+        <EnquiryForm client:visible kind="quote" services={services.map(({ slug, title }) => ({ slug, title }))} phones={contact.phones} email={contact.email} whatsapp={whatsappLink()} />
       </div>
 
       <aside class="space-y-6 lg:col-span-4" aria-label="About your request">
@@ -43,7 +43,9 @@ const steps = [
           <div aria-hidden="true" class="contours-light absolute inset-0 -z-10 opacity-[0.12]"></div>
           <h2 class="text-eyebrow text-cyan-soft">Prefer to talk?</h2>
           <ul class="mt-6 space-y-4">
-            <li><a href={contact.phoneHref} class="flex items-center gap-3 font-medium hover:text-cyan-soft"><Icon name="phone" class="size-5 text-cyan" />{contact.phoneDisplay}</a></li>
+            {contact.phones.map((p) => (
+              <li><a href={p.href} class="flex items-center gap-3 font-medium hover:text-cyan-soft"><Icon name="phone" class="size-5 shrink-0 text-cyan" />{p.display}</a></li>
+            ))}
             <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 font-medium hover:text-cyan-soft"><WhatsAppIcon class="size-5 text-[#25D366]" />Chat on WhatsApp</a></li>
             <li><a href={`mailto:${contact.email}`} class="flex items-center gap-3 font-medium break-all hover:text-cyan-soft"><Icon name="mail" class="size-5 shrink-0 text-cyan" />{contact.email}</a></li>
           </ul>

@@ -13,7 +13,7 @@ import { enquirySchema, fieldErrors } from "@/lib/enquiry-schema";
 const props = defineProps<{
   kind: "quote" | "contact";
   services?: { slug: string; title: string }[];
-  phone: { display: string; href: string };
+  phones: readonly { display: string; href: string }[];
   email: string;
   whatsapp: string;
 }>();
@@ -129,7 +129,7 @@ const errorCls = "mt-1.5 text-sm text-red-700";
       Your message has <strong>not</strong> been sent. Please contact us directly and we will be glad to help:
     </p>
     <ul class="mt-6 space-y-3 text-navy">
-      <li><a :href="phone.href" class="font-semibold underline decoration-cyan underline-offset-4">Call {{ phone.display }}</a></li>
+      <li v-for="p in phones" :key="p.href"><a :href="p.href" class="font-semibold underline decoration-cyan underline-offset-4">Call {{ p.display }}</a></li>
       <li><a :href="`mailto:${email}?subject=${encodeURIComponent(form.subject || 'Website enquiry')}`" class="font-semibold underline decoration-cyan underline-offset-4">Email {{ email }}</a></li>
       <li><a :href="whatsapp" target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-cyan underline-offset-4">Chat on WhatsApp</a></li>
     </ul>
@@ -139,7 +139,7 @@ const errorCls = "mt-1.5 text-sm text-red-700";
   <!-- Form -->
   <form v-else ref="formEl" novalidate class="grid gap-5 sm:grid-cols-2" :aria-busy="status === 'sending'" @submit.prevent="submit">
     <p v-if="status === 'error'" class="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2" role="alert">
-      Something went wrong and your message was not sent. Please try again, or call {{ phone.display }}.
+      Something went wrong and your message was not sent. Please try again, or call {{ phones.map((p) => p.display).join(' or ') }}.
     </p>
 
     <!-- Honeypot (hidden from people and assistive tech) -->

@@ -34,11 +34,20 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
         CAC RC {company.rcNumber} · {company.location}
       </p>
       <ul class="flex items-center gap-6">
-        <li>
-          <a href={contact.phoneHref} class="inline-flex items-center gap-2 transition-colors hover:text-white">
-            <Icon name="phone" class="size-3.5 text-cyan" strokeWidth={2} />
-            {contact.phoneDisplay}
-          </a>
+        <li class="inline-flex items-center gap-2">
+          <Icon name="phone" class="size-3.5 text-cyan" strokeWidth={2} />
+          {contact.phones.map((p, i) => (
+            <>
+              {i > 0 && (
+                <span aria-hidden="true" class="text-white/30">
+                  /
+                </span>
+              )}
+              <a href={p.href} class="transition-colors hover:text-white">
+                {p.display}
+              </a>
+            </>
+          ))}
         </li>
         <li>
           <a href={`mailto:${contact.email}`} class="inline-flex items-center gap-2 transition-colors hover:text-white">
@@ -181,7 +190,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWit
         items={mainNav.map(({ href, label }) => ({ href, label }))}
         quote={quoteLink}
         current={path}
-        phone={{ display: contact.phoneDisplay, href: contact.phoneHref }}
+        phones={contact.phones}
         email={contact.email}
         whatsapp={whatsappLink()}
         legal={`${company.name} · RC ${company.rcNumber}`}

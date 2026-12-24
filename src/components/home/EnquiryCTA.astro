@@ -46,11 +46,13 @@ import { contact, documents, whatsappLink } from "@/data/site";
       <dl class="divide-y divide-white/10 rounded-[1.25rem] border border-white/15 bg-navy/70 px-6 backdrop-blur-md">
         <div class="py-5">
           <dt class="text-[0.6875rem] tracking-[0.14em] text-white/60 uppercase">Call</dt>
-          <dd class="mt-1">
-            <a href={contact.phoneHref} class="inline-flex items-center gap-2 text-lg font-medium hover:text-cyan-soft">
-              <Icon name="phone" class="size-4 text-cyan" />
-              {contact.phoneDisplay}
-            </a>
+          <dd class="mt-1.5 flex flex-col gap-1.5">
+            {contact.phones.map((p) => (
+              <a href={p.href} class="inline-flex items-center gap-2 text-lg font-medium hover:text-cyan-soft">
+                <Icon name="phone" class="size-4 shrink-0 text-cyan" />
+                {p.display}
+              </a>
+            ))}
           </dd>
         </div>
         <div class="py-5">

@@ -33,7 +33,7 @@ const jsonLd = {
   description: company.metaDescription,
   url: Astro.site?.toString(),
   logo: new URL("/images/brand/logo.svg", Astro.site).toString(),
-  telephone: contact.phoneHref.replace("tel:", ""),
+  telephone: contact.phones.map((p) => p.href.replace("tel:", "")),
   email: contact.email,
   foundingDate: "2000-10",
   address: {

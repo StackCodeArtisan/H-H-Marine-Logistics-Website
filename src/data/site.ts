@@ -27,8 +27,12 @@ export const contact = {
   pending: "Taken from the company letterhead — client to confirm details are current",
   phoneDisplay: "+234 803 727 7333",
   phoneHref: "tel:+2348037277333",
-  /** Client to confirm this number is used for WhatsApp */
-  whatsappNumber: "2348037277333",
+  phones: [
+    { display: "+234 803 727 7333", href: "tel:+2348037277333" },
+    { display: "+234 707 2733 265", href: "tel:+2347072733265" },
+  ],
+  whatsappNumber: "2348080876684",
+  whatsappDisplay: "+234 808 0876 684",
   email: "hhmarinelogistics@gmail.com",
   addressLines: ["6A Hinderer Street, off Oduduwa Road", "by Comet Shipping, GRA Apapa", "Lagos, Nigeria"],
   addressShort: "GRA Apapa, Lagos",

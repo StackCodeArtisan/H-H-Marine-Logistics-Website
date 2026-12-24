@@ -87,12 +87,16 @@ const heading = "text-eyebrow mb-6 text-cyan-soft";
             ))}
           </span>
         </p>
-        <p>
-          <a href={contact.phoneHref} class:list={[link, "flex items-center gap-3"]}>
-            <Icon name="phone" class="size-4 text-cyan" />
-            {contact.phoneDisplay}
-          </a>
-        </p>
+        <div class="space-y-2">
+          {contact.phones.map((p) => (
+            <p>
+              <a href={p.href} class:list={[link, "flex items-center gap-3"]}>
+                <Icon name="phone" class="size-4 shrink-0 text-cyan" />
+                {p.display}
+              </a>
+            </p>
+          ))}
+        </div>
         <p>
           <a href={`mailto:${contact.email}`} class:list={[link, "flex items-center gap-3 break-all"]}>
             <Icon name="mail" class="size-4 text-cyan" />
